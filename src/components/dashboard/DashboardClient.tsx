@@ -1,0 +1,420 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Bot,
+  Factory,
+  Flame,
+  Gauge,
+  RefreshCw,
+  RotateCcw,
+  Sparkles,
+  Upload,
+  Zap,
+} from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { AnimatedButton } from "@/components/ui/animated-gradient-button";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import type { DashboardSummary } from "@/types/verdantiq";
+
+export function DashboardClient({ initialSummary }: { initialSummary: DashboardSummary }) {
+  const router = useRouter();
+  const [summary, setSummary] = useState<DashboardSummary>(initialSummary);
+  const [loading, setLoading] = useState(false);
+
+  const refreshData = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/dashboard", { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        setSummary(json.summary);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const resetDemo = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/dashboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reset_demo" }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        setSummary(json.summary);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const { company, kpis, monthlyTrend, majorSources, insights, complianceMappings } = summary;
+
+  return (
+    <AppShell
+      companyName={company.name}
+      reportingPeriod={company.reporting_period}
+      headerRight={
+        <div className="flex items-center gap-2">
+          <Badge variant={summary.storageBackend === "supabase" ? "default" : "warning"}>
+            {summary.storageBackend === "supabase" ? "Supabase Live" : "Local Sandbox Store"}
+          </Badge>
+          <Button variant="ghost" size="sm" onClick={refreshData} disabled={loading}>
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            Refresh
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={resetDemo}
+            disabled={loading}
+            title="Reset demo state to initial 10-month seed"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Reset Seed
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-6">
+        {/* Page Header */}
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <Badge variant="warning">Illustrative Sample Data Included</Badge>
+              <Badge variant="secondary">{company.reporting_period}</Badge>
+              <Badge variant="default">
+                {kpis.confirmed_documents_count} Confirmed Upload
+                {kpis.confirmed_documents_count === 1 ? "" : "s"}
+              </Badge>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+              {company.name}
+            </h1>
+            <p className="text-sm text-[#9AAFA4] mt-0.5">
+              {company.industry} · {company.location} · Primary Export:{" "}
+              <span className="text-[#F4F8F5]">{company.export_destination ?? "Domestic"}</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link href="/reports">
+              <Button variant="outline">View Reports</Button>
+            </Link>
+            <AnimatedButton
+              variant="gradient"
+              label="Upload Document"
+              iconLeft={<Upload className="h-4 w-4" />}
+              onClick={() => router.push("/documents")}
+            />
+          </div>
+        </div>
+
+        {/* KPI Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card>
+            <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+                Total Carbon Emissions
+              </CardTitle>
+              <Flame className="h-4 w-4 text-[#20C982]" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-[#F4F8F5]">
+                {kpis.total_tco2e.toLocaleString("en-US")}{" "}
+                <span className="text-sm font-normal text-[#9AAFA4]">tCO2e</span>
+              </div>
+              <p className="text-xs text-[#9AAFA4] mt-1">
+                S1: {kpis.scope1_tco2e.toLocaleString("en-US")} · S2:{" "}
+                {kpis.scope2_tco2e.toLocaleString("en-US")} · S3:{" "}
+                {kpis.scope3_tco2e.toLocaleString("en-US")}
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+                Scope 1 / 2 / 3 Breakdown
+              </CardTitle>
+              <Factory className="h-4 w-4 text-[#8DE0B5]" />
+            </CardHeader>
+            <CardContent className="space-y-1.5 text-xs">
+              <div className="flex justify-between">
+                <span className="text-[#9AAFA4]">Scope 1 (Direct Fuel/Coal)</span>
+                <span className="font-semibold text-[#F4F8F5]">
+                  {kpis.scope1_tco2e.toLocaleString("en-US")} t
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#9AAFA4]">Scope 2 (Grid Electricity)</span>
+                <span className="font-semibold text-[#20C982]">
+                  {kpis.scope2_tco2e.toLocaleString("en-US")} t
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#9AAFA4]">Scope 3 (Road Freight)</span>
+                <span className="font-semibold text-[#E9B44C]">
+                  {kpis.scope3_tco2e.toLocaleString("en-US")} t
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+                Electricity & Production
+              </CardTitle>
+              <Zap className="h-4 w-4 text-[#20C982]" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-[#F4F8F5]">
+                {kpis.energy_mwh.toLocaleString("en-US")}{" "}
+                <span className="text-sm font-normal text-[#9AAFA4]">MWh</span>
+              </div>
+              <p className="text-xs text-[#9AAFA4] mt-1">
+                Production Volume:{" "}
+                <span className="text-[#F4F8F5] font-medium">
+                  {kpis.production_tonnes.toLocaleString("en-US")} tonnes
+                </span>
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+                Emission Intensity
+              </CardTitle>
+              <Gauge className="h-4 w-4 text-[#E9B44C]" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-[#F4F8F5]">
+                {kpis.emission_intensity}{" "}
+                <span className="text-sm font-normal text-[#9AAFA4]">tCO2e/t</span>
+              </div>
+              <p className="text-xs text-[#9AAFA4] mt-1">
+                Verified: {kpis.verified_records_count} · Sample Seed: {kpis.sample_records_count}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Monthly Trend Chart */}
+          <Card className="lg:col-span-2">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle>Monthly Emission Trend (FY 2025–26)</CardTitle>
+                <CardDescription>
+                  Stacked Scope 1, Scope 2, and Scope 3 emissions in tCO2e (deterministic engine)
+                </CardDescription>
+              </div>
+              <Badge variant="secondary">tCO2e / month</Badge>
+            </CardHeader>
+            <CardContent className="h-[320px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={monthlyTrend} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#254638" vertical={false} />
+                  <XAxis
+                    dataKey="month"
+                    stroke="#9AAFA4"
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <YAxis
+                    stroke="#9AAFA4"
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#0D251C",
+                      border: "1px solid #254638",
+                      borderRadius: "8px",
+                      color: "#F4F8F5",
+                      fontSize: "12px",
+                    }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: "12px", color: "#9AAFA4" }} />
+                  <Bar dataKey="scope1" name="Scope 1" stackId="a" fill="#20C982" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="scope2" name="Scope 2" stackId="a" fill="#8DE0B5" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="scope3" name="Scope 3" stackId="a" fill="#E9B44C" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          {/* Major Emission Sources */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Major Emission Sources</CardTitle>
+              <CardDescription>
+                Ranked by cumulative tCO2e with factor verification status
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="h-[150px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={majorSources}
+                    layout="vertical"
+                    margin={{ top: 0, right: 16, left: 0, bottom: 0 }}
+                  >
+                    <XAxis type="number" hide />
+                    <YAxis
+                      type="category"
+                      dataKey="scope"
+                      stroke="#9AAFA4"
+                      fontSize={11}
+                      width={54}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#0D251C",
+                        border: "1px solid #254638",
+                        borderRadius: "8px",
+                        color: "#F4F8F5",
+                        fontSize: "12px",
+                      }}
+                    />
+                    <Bar dataKey="tco2e" name="tCO2e" radius={[0, 4, 4, 0]}>
+                      {majorSources.map((entry, idx) => (
+                        <Cell
+                          key={entry.name}
+                          fill={idx === 0 ? "#20C982" : idx === 1 ? "#8DE0B5" : "#E9B44C"}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="space-y-2.5">
+                {majorSources.map((src) => (
+                  <div
+                    key={`${src.name}-${src.scope}`}
+                    className="rounded-lg border border-[#254638] bg-[#0D251C] p-2.5 text-xs"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#F4F8F5] truncate">{src.name}</span>
+                      <span className="font-semibold text-[#20C982] shrink-0">
+                        {src.tco2e.toLocaleString("en-US")} t ({src.share}%)
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Badge variant="outline" className="text-[10px] py-0 px-1.5">
+                        {src.scope}
+                      </Badge>
+                      <Badge
+                        variant={src.isIllustrativeFactor ? "warning" : "default"}
+                        className="text-[10px] py-0 px-1.5"
+                      >
+                        {src.isIllustrativeFactor ? "Illustrative Factor" : "Verified Ref Factor"}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Bottom Row: AI Insights + Regulatory Readiness */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="border-[#20C982]/30 bg-gradient-to-br from-[#102D22] to-[#0D251C]">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#20C982]" />
+                <CardTitle>AI-Generated Insights</CardTitle>
+              </div>
+              <Link
+                href="/assistant"
+                className="text-xs text-[#8DE0B5] hover:text-[#20C982] inline-flex items-center gap-1"
+              >
+                Open Gemini Assistant
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-xs font-medium text-[#8DE0B5]">{insights.headline}</p>
+              <ul className="space-y-2 text-sm text-[#F4F8F5]">
+                {insights.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5">
+                    <Bot className="h-4 w-4 text-[#20C982] shrink-0 mt-0.5" />
+                    <span className="text-xs leading-relaxed text-[#F4F8F5]/90">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Framework Readiness Snapshot (Reporting Assistance)</CardTitle>
+              <CardDescription>
+                Curated applicability status — not an official certification assessment
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {complianceMappings.map((m) => (
+                <div
+                  key={m.id}
+                  className="rounded-lg border border-[#254638] bg-[#0D251C] p-3 flex flex-col gap-1.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-[#F4F8F5]">{m.framework}</span>
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        variant={
+                          m.applicability_status === "applicable" ? "default" : "secondary"
+                        }
+                      >
+                        {m.applicability_status.replace("_", " ")}
+                      </Badge>
+                      <Badge variant="warning">{m.readiness_status.replace("_", " ")}</Badge>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[#9AAFA4]">{m.notes}</p>
+                  {m.missing_fields.length > 0 && (
+                    <div className="flex items-start gap-1.5 text-[11px] text-[#E9B44C] pt-1">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                      <span>Missing: {m.missing_fields.slice(0, 2).join(" · ")}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </AppShell>
+  );
+}
