@@ -65,8 +65,8 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-transparent text-foreground flex">
       {/* Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-border bg-card/88 backdrop-blur-md shrink-0">
-        <div className="h-16 px-5 flex items-center justify-between border-b border-border">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r border-border bg-card/88 backdrop-blur-md shrink-0">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-border shrink-0">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="h-8 w-8 rounded-[var(--radius)] bg-primary/10 border border-primary/25 flex items-center justify-center text-leaf">
               <Leaf className="h-4 w-4" />
@@ -172,7 +172,7 @@ export function AppShell({
         </div>
 
         {/* Compliance Footer Notice */}
-        <div className="p-3 border-t border-border bg-secondary/40">
+        <div className="p-3 border-t border-border bg-secondary/40 shrink-0">
           <div className="flex items-start gap-2 text-[11px] text-muted-foreground leading-snug">
             <ShieldAlert className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
             <span>
