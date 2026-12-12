@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Carbonyx
 
-## Getting Started
+**Environmental Intelligence, Powered by AI** — Carbon accounting, multimodal document intelligence, deterministic GHG calculation, and regulatory reporting preparation (`EU CBAM`, `SEBI BRSR`, `India CCTS`) for Indian manufacturers and exporters.
 
-First, run the development server:
+> **Compliance Notice:** Carbonyx is a reporting-assistance platform for pre-audit preparation. It does not provide official government certification or guarantee regulatory compliance.
+
+## Core Workflow
+
+1. **Document Intelligence (`/documents`)**: Upload utility bills, fuel invoices, coal logs, or freight records (PDF/Image). Gemini extracts structured fields into an editable human-in-the-loop verification form (with Demo Mode fallback when an API key is unavailable).
+2. **Deterministic Carbon Engine (`/calculator`)**: Pure TypeScript calculation (`Emissions = Activity Data × Emission Factor`) persists activity data, factor sources, and methodology without AI arithmetic.
+3. **Dashboard (`/dashboard`)**: Real-time KPIs, Scope 1/2/3 monthly trend charts, major emission sources, and regulatory readiness snapshot.
+4. **Gemini AI Assistant (`/assistant`)**: Grounded conversational analysis over stored database calculations and curated regulatory references.
+5. **Draft PDF Reports (`/reports`)**: In-app summary & live PDF preview plus downloadable PDF export via `pdf-lib`.
+
+## Tech Stack
+
+- **Frontend**: Next.js (App Router), TypeScript, Tailwind CSS, Recharts, Framer Motion, `@paper-design/shaders`
+- **Backend & Auth**: Next.js Route Handlers, Zod validation, Supabase PostgreSQL, Supabase Auth, Private Supabase Storage (`company-documents`) with company-scoped Row Level Security
+- **AI**: Google Gemini API (`@google/genai`) with structured JSON outputs
+
+## Local Setup
+
+1. Copy `.env.example` to `.env.local` and set:
+   - `GEMINI_API_KEY` (server-side only)
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
+2. Run `supabase/migrations/001_initial_schema.sql` and `supabase/seed.sql` in your Supabase SQL Editor.
+3. Install dependencies and start the server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verification
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+npm test
+```
