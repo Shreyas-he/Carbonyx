@@ -211,7 +211,7 @@ export default function DocumentsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0D251C]">
+          <Card className="bg-[#0D251C] min-w-0">
             <CardHeader>
               <CardTitle className="text-sm">Seeded Demo Documents</CardTitle>
               <CardDescription>
@@ -221,7 +221,7 @@ export default function DocumentsPage() {
             <CardContent className="space-y-3">
               <Button
                 variant="outline"
-                className="w-full justify-start text-left h-auto py-3"
+                className="w-full min-w-0 justify-start items-start text-left h-auto py-3 px-3.5 whitespace-normal overflow-hidden"
                 disabled={extracting}
                 onClick={() =>
                   void loadSamplePdf(
@@ -230,12 +230,12 @@ export default function DocumentsPage() {
                   )
                 }
               >
-                <FileSpreadsheet className="h-4 w-4 text-[#20C982] shrink-0" />
-                <div>
-                  <div className="text-xs font-semibold text-[#F4F8F5]">
+                <FileSpreadsheet className="h-4 w-4 text-[#20C982] shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="text-xs font-semibold text-[#F4F8F5] leading-snug">
                     Load Sample Electricity Bill (Feb 2026)
                   </div>
-                  <div className="text-[11px] text-[#9AAFA4]">
+                  <div className="text-[11px] text-[#9AAFA4] leading-snug">
                     GESCOM HT-2A · 485,000 kWh · Illustrative PDF
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function DocumentsPage() {
 
               <Button
                 variant="outline"
-                className="w-full justify-start text-left h-auto py-3"
+                className="w-full min-w-0 justify-start items-start text-left h-auto py-3 px-3.5 whitespace-normal overflow-hidden"
                 disabled={extracting}
                 onClick={() =>
                   void loadSamplePdf(
@@ -252,12 +252,12 @@ export default function DocumentsPage() {
                   )
                 }
               >
-                <FileText className="h-4 w-4 text-[#E9B44C] shrink-0" />
-                <div>
-                  <div className="text-xs font-semibold text-[#F4F8F5]">
+                <FileText className="h-4 w-4 text-[#E9B44C] shrink-0 mt-0.5" />
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="text-xs font-semibold text-[#F4F8F5] leading-snug">
                     Load Backup Diesel Invoice (Feb 2026)
                   </div>
-                  <div className="text-[11px] text-[#9AAFA4]">
+                  <div className="text-[11px] text-[#9AAFA4] leading-snug">
                     IndianOil HSD · 14,500 litres · Backup PDF
                   </div>
                 </div>
