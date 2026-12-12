@@ -44,14 +44,14 @@ export async function generateReportPdfBytes(payload: ReportPayload): Promise<Ui
 
   const drawFooter = (targetPage: PDFPage, f: PDFFont) => {
     targetPage.drawText(
-      "VERDANTIQ DRAFT REPORT — Reporting-assistance output only. Does not constitute official regulatory certification.",
+      "CARBONNYX DRAFT REPORT — Reporting-assistance output only. Does not constitute official regulatory certification.",
       { x: 42, y: 26, size: 7.5, font: f, color: mutedText }
     );
   };
 
   // Header Banner
   page.drawRectangle({ x: 0, y: 748, width: 595, height: 94, color: forest });
-  page.drawText("VERDANTIQ", {
+  page.drawText("CARBONNYX", {
     x: 42,
     y: 804,
     size: 18,

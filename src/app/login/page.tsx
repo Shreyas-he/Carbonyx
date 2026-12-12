@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Leaf, Lock, Mail, User } from "lucide-react";
+import { ArrowRight, Lock, Mail, User } from "lucide-react";
 import { createBrowserSupabaseClient, isSupabasePublicConfigured } from "@/lib/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -70,9 +71,8 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <div className="flex items-center justify-between gap-2 mb-2">
-            <Link href="/" className="flex items-center gap-2 text-foreground font-bold">
-              <Leaf className="h-5 w-5 text-leaf" />
-              Verdantiq
+            <Link href="/" className="flex items-center gap-2 text-foreground">
+              <BrandLogo size="md" />
             </Link>
             <div className="flex items-center gap-2">
               <Badge variant={supabaseReady ? "default" : "warning"}>

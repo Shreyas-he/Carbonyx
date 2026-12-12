@@ -17,6 +17,7 @@ import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -26,16 +27,11 @@ export default function LandingPage() {
       {/* Top Navbar */}
       <header className="border-b border-border bg-card/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-[var(--radius)] bg-primary/10 border border-primary/25 flex items-center justify-center text-leaf">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight">Verdantiq</span>
-              <span className="ml-2 text-xs text-muted-foreground hidden sm:inline">
-                Environmental Intelligence
-              </span>
-            </div>
+          <div className="flex items-center gap-3">
+            <BrandLogo size="lg" />
+            <span className="text-xs text-muted-foreground hidden sm:inline border-l border-border pl-3">
+              Environmental Intelligence
+            </span>
           </div>
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
@@ -89,7 +85,7 @@ export default function LandingPage() {
           </div>
 
           <p className="text-xs text-muted-foreground border-l-2 border-warning pl-3">
-            <strong>Compliance Notice:</strong> Verdantiq is a reporting-assistance platform.
+            <strong>Compliance Notice:</strong> Carbonnyx is a reporting-assistance platform.
             It prepares structured activity records and draft reports, and does not provide
             official government certification or guarantee regulatory compliance.
           </p>

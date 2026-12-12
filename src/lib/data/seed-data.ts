@@ -229,7 +229,7 @@ export const SEED_COMPLIANCE_MAPPINGS: ComplianceMapping[] = [
     missing_fields: [
       "Precursor ferroalloy & DRI embedded emissions",
       "Lab-verified coal Net Calorific Value (NCV)",
-      "Independent accredited verifier sign-off (not provided by Verdantiq)",
+      "Independent accredited verifier sign-off (not provided by Carbonnyx)",
     ],
     notes:
       "Exports hot-rolled alloy steel bars (CN 7228) and wire rods (CN 7213) to Germany. Basic Scope 1/2 logs alone do not satisfy official CBAM methodology.",

@@ -202,7 +202,7 @@ export async function extract_document_data(params: {
   try {
     const { data, model } = await callGeminiStructured({
       systemInstruction:
-        "You are Verdantiq Document Intelligence. Extract factual activity fields from Indian industrial utility bills, fuel invoices, coal logs, production records, or freight bills. Never compute GHG emissions. Flag any unclear or missing fields in missing_or_uncertain_fields.",
+        "You are Carbonnyx Document Intelligence. Extract factual activity fields from Indian industrial utility bills, fuel invoices, coal logs, production records, or freight bills. Never compute GHG emissions. Flag any unclear or missing fields in missing_or_uncertain_fields.",
       input: [
         {
           type: "text",
@@ -347,7 +347,7 @@ export async function analyze_company_emissions(params: {
   try {
     const { data, model } = await callGeminiStructured({
       systemInstruction:
-        "You are Verdantiq Environmental Intelligence Assistant. Analyze ONLY the company's stored deterministic emission results and compliance mappings provided in JSON. NEVER invent numbers, NEVER claim official regulatory certification, and clearly state which numbers are from illustrative sample records vs user-confirmed uploads.",
+        "You are Carbonnyx Environmental Intelligence Assistant. Analyze ONLY the company's stored deterministic emission results and compliance mappings provided in JSON. NEVER invent numbers, NEVER claim official regulatory certification, and clearly state which numbers are from illustrative sample records vs user-confirmed uploads.",
       input: `Company Data (JSON):\n${contextJson}\n\nUser Question: ${params.question}`,
       jsonSchema,
       zodSchema: StructuredAnalysisResponseSchema,
@@ -432,7 +432,7 @@ export async function analyze_company_emissions(params: {
         narrative_summary:
           "Demo Mode Grounded Analysis: Based strictly on ABC Steel Manufacturing Pvt. Ltd.'s stored activity records and deterministic emission calculations, Scope 1 thermal coal and Scope 2 grid electricity dominate total emissions. Closing CBAM precursor gaps and verifying coal NCV are the highest-leverage next steps.",
         data_grounding_note:
-          "Generated in Demo Mode using only deterministic figures stored in Verdantiq. Verdantiq is a reporting-assistance tool and does not issue official compliance certification.",
+          "Generated in Demo Mode using only deterministic figures stored in Carbonnyx. Carbonnyx is a reporting-assistance tool and does not issue official compliance certification.",
       },
     };
   }
@@ -516,7 +516,7 @@ export async function answer_regulatory_question(params: {
         applicable_requirements: matchedReg?.required_data_points ?? [],
         missing_company_data: matchedMapping?.missing_fields ?? [],
         caveats:
-          "Demo Mode (Curated Reference Only): Verdantiq is a reporting-assistance tool and does not guarantee regulatory compliance or official verification.",
+          "Demo Mode (Curated Reference Only): Carbonnyx is a reporting-assistance tool and does not guarantee regulatory compliance or official verification.",
       },
     };
   }

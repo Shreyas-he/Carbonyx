@@ -215,7 +215,7 @@ export default function ReportsPage() {
               ) : previewMode === "pdf" ? (
                 <div className="rounded-[var(--radius)] overflow-hidden border border-border bg-background">
                   <iframe
-                    title="Verdantiq Draft PDF Preview"
+                    title="Carbonnyx Draft PDF Preview"
                     src={`/api/reports/${selectedReport.id}/pdf?inline=1`}
                     className="w-full h-[640px]"
                   />

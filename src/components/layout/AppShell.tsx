@@ -13,7 +13,6 @@ import {
   FileText,
   Globe2,
   LayoutDashboard,
-  Leaf,
   Scale,
   Settings,
   ShieldCheck,
@@ -23,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 interface NavItem {
   href: string;
@@ -68,17 +68,7 @@ export function AppShell({
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r border-border bg-card/88 backdrop-blur-md shrink-0">
         <div className="h-16 px-5 flex items-center justify-between border-b border-border shrink-0">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-[var(--radius)] bg-primary/10 border border-primary/25 flex items-center justify-center text-leaf">
-              <Leaf className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="font-semibold tracking-tight text-foreground block leading-none">
-                Verdantiq
-              </span>
-              <span className="text-[10px] text-muted-foreground tracking-wider uppercase">
-                Env Intelligence
-              </span>
-            </div>
+            <BrandLogo size="md" subtitle="Env Intelligence" />
           </Link>
         </div>
 
@@ -187,9 +177,8 @@ export function AppShell({
         {/* Top Bar */}
         <header className="h-16 border-b border-border bg-card/85 backdrop-blur-md px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
-            <Link href="/" className="lg:hidden flex items-center gap-2 text-foreground font-semibold">
-              <Leaf className="h-4 w-4 text-leaf" />
-              Verdantiq
+            <Link href="/" className="lg:hidden flex items-center gap-2 text-foreground">
+              <BrandLogo size="sm" />
             </Link>
             <div className="hidden sm:flex items-center gap-2 overflow-x-auto">
               {PRIMARY_NAV.map((item) => {

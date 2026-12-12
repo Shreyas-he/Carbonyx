@@ -56,7 +56,7 @@ export function PrototypePage({
           <CardHeader>
             <CardTitle>Planned Scope & Curated Capabilities</CardTitle>
             <CardDescription>
-              Backed by Verdantiq&apos;s Supabase PostgreSQL schema and deterministic emission ledger.
+              Backed by Carbonnyx&apos;s Supabase PostgreSQL schema and deterministic emission ledger.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">

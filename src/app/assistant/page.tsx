@@ -227,7 +227,7 @@ export default function AssistantPage() {
                       <div className="flex-1 space-y-4 rounded-[var(--radius)] border border-border bg-secondary/45 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-leaf">
-                            Verdantiq Environmental Intelligence
+                            Carbonnyx Environmental Intelligence
                           </span>
                           <Badge variant={m.mode === "gemini" ? "default" : "warning"}>
                             {m.mode === "gemini"

@@ -18,7 +18,7 @@ export async function GET(
     }
 
     const pdfBytes = await generateReportPdfBytes(report.report_payload);
-    const filename = `Verdantiq-Draft-Report-${report.reporting_period.replace(/\s+/g, "-")}.pdf`;
+    const filename = `Carbonnyx-Draft-Report-${report.reporting_period.replace(/\s+/g, "-")}.pdf`;
 
     return new NextResponse(Buffer.from(pdfBytes), {
       status: 200,
