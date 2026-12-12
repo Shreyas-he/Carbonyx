@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCompanySnapshot } from "@/lib/data/store";
+import { getReportById } from "@/lib/data/store";
 import { generateReportPdfBytes } from "@/lib/pdf/report-generator";
 
 export async function GET(
@@ -11,8 +11,7 @@ export async function GET(
     const url = new URL(req.url);
     const inline = url.searchParams.get("inline") === "1";
 
-    const snapshot = await getCompanySnapshot();
-    const report = snapshot.reports.find((r) => r.id === id);
+    const report = await getReportById(id);
 
     if (!report) {
       return NextResponse.json({ error: "Report not found" }, { status: 404 });

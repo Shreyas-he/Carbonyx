@@ -33,7 +33,7 @@ import type {
 } from "@/types/verdantiq";
 
 const LOCAL_DB_PATH = path.join(os.tmpdir(), "verdantiq-local-db-v1.json");
-const SUPABASE_TIMEOUT_MS = 6000;
+const SUPABASE_TIMEOUT_MS = 15000;
 
 async function withTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
   return Promise.race([
@@ -201,6 +201,14 @@ export async function getCompanySnapshot(
             }
           );
 
+          const supabaseReports = (reportsRes.data ?? []) as ReportRecord[];
+          const localReports = readLocalDb().reports;
+          const seenIds = new Set(supabaseReports.map((r) => r.id));
+          const mergedReports = [
+            ...supabaseReports,
+            ...localReports.filter((r) => !seenIds.has(r.id)),
+          ];
+
           return {
             backend: "supabase",
             company: companyRes.data as Company,
@@ -212,7 +220,7 @@ export async function getCompanySnapshot(
             emission_results: hydratedResults,
             regulations: (regsRes.data ?? []) as RegulationReference[],
             compliance_mappings: (mappingsRes.data ?? []) as ComplianceMapping[],
-            reports: (reportsRes.data ?? []) as ReportRecord[],
+            reports: mergedReports,
             ai_interactions: (aiRes.data ?? []) as AIInteraction[],
           };
         }
@@ -369,7 +377,7 @@ export async function confirmDocumentAndCalculate(params: {
       try {
         await withTimeout(
           (async () => {
-            await admin.from("uploaded_documents").insert({
+            const docIns = await admin.from("uploaded_documents").insert({
               id: documentRow.id,
               company_id: documentRow.company_id,
               facility_id: documentRow.facility_id,
@@ -388,8 +396,9 @@ export async function confirmDocumentAndCalculate(params: {
               confirmed_at: nowIso,
               is_sample_data: false,
             });
+            if (docIns.error) throw new Error(docIns.error.message);
 
-            await admin.from("activity_records").insert({
+            const actIns = await admin.from("activity_records").insert({
               id: activityRow.id,
               company_id: activityRow.company_id,
               facility_id: activityRow.facility_id,
@@ -406,8 +415,9 @@ export async function confirmDocumentAndCalculate(params: {
               is_user_confirmed: true,
               is_sample_data: false,
             });
+            if (actIns.error) throw new Error(actIns.error.message);
 
-            await admin.from("emission_results").insert({
+            const resIns = await admin.from("emission_results").insert({
               id: emissionResultRow.id,
               company_id: emissionResultRow.company_id,
               activity_record_id: emissionResultRow.activity_record_id,
@@ -427,6 +437,7 @@ export async function confirmDocumentAndCalculate(params: {
               calculation_status: emissionResultRow.calculation_status,
               is_sample_data: false,
             });
+            if (resIns.error) throw new Error(resIns.error.message);
           })(),
           "Supabase confirm and save"
         );
@@ -499,11 +510,16 @@ export async function saveReportRecord(
     created_at: new Date().toISOString(),
   };
 
+  // Always keep local copy so PDF preview/download never fails on slow network timeouts
+  const local = readLocalDb();
+  local.reports.unshift(row);
+  writeLocalDb(local);
+
   if (isSupabaseAdminConfigured()) {
     const admin = createAdminSupabaseClient();
     if (admin) {
       try {
-        await withTimeout(
+        const res = await withTimeout(
           Promise.resolve(
             admin.from("reports").insert({
               id: row.id,
@@ -522,17 +538,43 @@ export async function saveReportRecord(
           ),
           "Supabase save report"
         );
-        return row;
-      } catch {
-        // fallback to local
+        if (res.error) {
+          console.error("Supabase saveReportRecord error:", res.error.message);
+        }
+      } catch (err) {
+        console.error("Supabase saveReportRecord fallback:", err);
       }
     }
   }
 
-  const local = readLocalDb();
-  local.reports.unshift(row);
-  writeLocalDb(local);
   return row;
+}
+
+export async function getReportById(reportId: string): Promise<ReportRecord | null> {
+  // Check local disk cache first for instant sub-10ms PDF rendering
+  const localMatch = readLocalDb().reports.find((r) => r.id === reportId);
+  if (localMatch) {
+    return localMatch;
+  }
+
+  if (isSupabaseAdminConfigured()) {
+    const admin = createAdminSupabaseClient();
+    if (admin) {
+      try {
+        const { data, error } = await withTimeout(
+          Promise.resolve(admin.from("reports").select("*").eq("id", reportId).maybeSingle()),
+          "Supabase getReportById"
+        );
+        if (!error && data) {
+          return data as ReportRecord;
+        }
+      } catch {
+        // ignore and return null
+      }
+    }
+  }
+
+  return null;
 }
 
 const MONTH_ORDER = [
