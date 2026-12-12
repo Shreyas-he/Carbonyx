@@ -81,8 +81,9 @@ export default function LandingPage() {
               onClick={() => router.push("/dashboard")}
             />
             <LiquidMetalButton
+              themeVariant="black"
               label="Upload Sample Bill"
-              icon={<FileSpreadsheet className="h-4 w-4 text-leaf" />}
+              icon={<FileSpreadsheet className="h-4 w-4" />}
               onClick={() => router.push("/documents")}
             />
           </div>

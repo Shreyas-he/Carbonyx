@@ -28,7 +28,6 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
-import { AnimatedButton } from "@/components/ui/animated-gradient-button";
 import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -126,10 +125,10 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
               label="View Reports"
               onClick={() => router.push("/reports")}
             />
-            <AnimatedButton
-              variant="gradient"
+            <LiquidMetalButton
+              themeVariant="black"
               label="Upload Document"
-              iconLeft={<Upload className="h-4 w-4" />}
+              icon={<Upload className="h-4 w-4" />}
               onClick={() => router.push("/documents")}
             />
           </div>

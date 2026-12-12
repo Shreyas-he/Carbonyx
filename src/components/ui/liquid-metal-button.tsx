@@ -15,6 +15,7 @@ export interface LiquidMetalButtonProps {
   label?: string;
   onClick?: () => void;
   viewMode?: "text" | "icon";
+  themeVariant?: "theme" | "black";
   icon?: React.ReactNode;
   className?: string;
   disabled?: boolean;
@@ -26,6 +27,7 @@ export function LiquidMetalButton({
   label = "Get Started",
   onClick,
   viewMode = "text",
+  themeVariant = "theme",
   icon,
   className,
   disabled = false,
@@ -34,6 +36,7 @@ export function LiquidMetalButton({
 }: LiquidMetalButtonProps) {
   const { theme } = useTheme();
   const isLight = theme === "light";
+  const isBlack = themeVariant === "black";
 
   const [isHovered, setIsHovered] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
@@ -102,22 +105,37 @@ export function LiquidMetalButton({
         shaderMount.current = new ShaderMount(
           shaderRef.current,
           liquidMetalFragmentShader,
-          {
-            u_colorBack: getShaderColorFromString(isLight ? "#D8D2C4" : "#1C1C1C"),
-            u_colorTint: getShaderColorFromString(isLight ? "#5E7A6B" : "#8FB8A2"),
-            u_repetition: 4,
-            u_softness: 0.55,
-            u_shiftRed: 0.15,
-            u_shiftBlue: 0.15,
-            u_distortion: 0,
-            u_contour: 0,
-            u_angle: 45,
-            u_scale: 8,
-            u_shape: 1,
-            u_offsetX: 0.1,
-            u_offsetY: -0.1,
-            u_isImage: false,
-          },
+          isBlack
+            ? {
+                u_repetition: 4,
+                u_softness: 0.5,
+                u_shiftRed: 0.3,
+                u_shiftBlue: 0.3,
+                u_distortion: 0,
+                u_contour: 0,
+                u_angle: 45,
+                u_scale: 8,
+                u_shape: 1,
+                u_offsetX: 0.1,
+                u_offsetY: -0.1,
+                u_isImage: false,
+              }
+            : {
+                u_colorBack: getShaderColorFromString(isLight ? "#D8D2C4" : "#1C1C1C"),
+                u_colorTint: getShaderColorFromString(isLight ? "#5E7A6B" : "#8FB8A2"),
+                u_repetition: 4,
+                u_softness: 0.55,
+                u_shiftRed: 0.15,
+                u_shiftBlue: 0.15,
+                u_distortion: 0,
+                u_contour: 0,
+                u_angle: 45,
+                u_scale: 8,
+                u_shape: 1,
+                u_offsetX: 0.1,
+                u_offsetY: -0.1,
+                u_isImage: false,
+              },
           undefined,
           0.6
         );
@@ -130,7 +148,7 @@ export function LiquidMetalButton({
       shaderMount.current?.dispose();
       shaderMount.current = null;
     };
-  }, [isLight]);
+  }, [isLight, isBlack]);
 
   const handleMouseEnter = () => {
     isHoveredRef.current = true;
@@ -168,13 +186,21 @@ export function LiquidMetalButton({
     onClick?.();
   };
 
-  const innerSurface = isLight
-    ? "linear-gradient(180deg, #F4EFE4 0%, #E6E4D7 100%)"
-    : "linear-gradient(180deg, #2A2A2A 0%, #1C1C1C 100%)";
+  const innerSurface = isBlack
+    ? "linear-gradient(180deg, #202020 0%, #000000 100%)"
+    : isLight
+      ? "linear-gradient(180deg, #F4EFE4 0%, #E6E4D7 100%)"
+      : "linear-gradient(180deg, #2A2A2A 0%, #1C1C1C 100%)";
 
-  const labelColor = isLight ? "#1E1E1E" : "#E8E3DA";
+  const labelColor = isBlack ? "#C8C8C8" : isLight ? "#1E1E1E" : "#E8E3DA";
 
-  const outerShadow = isPressed
+  const outerShadow = isBlack
+    ? isPressed
+      ? "0px 0px 0px 1px rgba(0, 0, 0, 0.5), 0px 1px 2px 0px rgba(0, 0, 0, 0.3)"
+      : isHovered
+        ? "0px 0px 0px 1px rgba(0, 0, 0, 0.4), 0px 12px 6px 0px rgba(0, 0, 0, 0.05), 0px 8px 5px 0px rgba(0, 0, 0, 0.1), 0px 4px 4px 0px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.2)"
+        : "0px 0px 0px 1px rgba(0, 0, 0, 0.3), 0px 36px 14px 0px rgba(0, 0, 0, 0.02), 0px 20px 12px 0px rgba(0, 0, 0, 0.08), 0px 9px 9px 0px rgba(0, 0, 0, 0.12), 0px 2px 5px 0px rgba(0, 0, 0, 0.15)"
+    : isPressed
     ? isLight
       ? "0px 0px 0px 1px rgba(46, 46, 46, 0.35), 0px 1px 2px rgba(30, 30, 30, 0.2)"
       : "0px 0px 0px 1px rgba(209, 207, 192, 0.3), 0px 1px 2px rgba(0, 0, 0, 0.4)"
