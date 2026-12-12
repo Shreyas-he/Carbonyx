@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VerdantiqBackground } from "@/components/layout/VerdantiqBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,8 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark h-full antialiased">
-      <body className="min-h-full bg-[#071A14] text-[#F4F8F5] font-sans selection:bg-[#20C982]/30 selection:text-[#F4F8F5]">
-        {children}
+      <body className="min-h-full bg-[#071A14] text-[#F4F8F5] font-sans selection:bg-[#20C982]/30 selection:text-[#F4F8F5] relative">
+        <VerdantiqBackground />
+        <div className="relative z-10 min-h-full flex flex-col">{children}</div>
       </body>
     </html>
   );

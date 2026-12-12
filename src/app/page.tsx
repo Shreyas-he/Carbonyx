@@ -20,7 +20,7 @@ export default function LandingPage() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-[#071A14] text-[#F4F8F5] flex flex-col">
+    <div className="min-h-screen bg-transparent text-[#F4F8F5] flex flex-col">
       {/* Top Navbar */}
       <header className="border-b border-[#254638] bg-[#0D251C]/80 backdrop-blur">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">

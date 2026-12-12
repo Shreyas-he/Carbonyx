@@ -61,9 +61,9 @@ export function AppShell({
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#071A14] text-[#F4F8F5] flex">
+    <div className="min-h-screen bg-transparent text-[#F4F8F5] flex">
       {/* Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-[#254638] bg-[#0D251C] shrink-0">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-[#254638] bg-[#0D251C]/88 backdrop-blur-md shrink-0">
         <div className="h-16 px-5 flex items-center justify-between border-b border-[#254638]">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="h-8 w-8 rounded-lg bg-[#20C982]/15 border border-[#20C982]/40 flex items-center justify-center text-[#20C982]">

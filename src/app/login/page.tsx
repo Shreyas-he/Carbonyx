@@ -48,7 +48,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#071A14] text-[#F4F8F5] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-transparent text-[#F4F8F5] flex items-center justify-center p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
           <div className="flex items-center justify-between mb-2">
