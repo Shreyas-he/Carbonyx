@@ -1,10 +1,10 @@
--- Verdantiq Seed Data for Demo Company: ABC Steel Manufacturing Pvt. Ltd.
+-- Carbonnyx Seed Data for Demo Company: Bhadravati Steel Manufacturing Ltd.
 -- All activity and compliance figures below are ILLUSTRATIVE SAMPLE DATA for FY 2025-26.
 
 insert into public.companies (id, name, industry, location, country, export_destination, reporting_period, cin_or_gstin, is_sample_data)
 values (
   '11111111-1111-4111-8111-111111111111',
-  'ABC Steel Manufacturing Pvt. Ltd.',
+  'Bhadravati Steel Manufacturing Ltd.',
   'Steel Manufacturing',
   'Ballari, Karnataka, India',
   'India',
@@ -183,7 +183,7 @@ values
   )
 on conflict (id) do nothing;
 
--- Compliance Mappings for ABC Steel Manufacturing Pvt. Ltd. (Illustrative)
+-- Compliance Mappings for Bhadravati Steel Manufacturing Ltd. (Illustrative)
 insert into public.compliance_mappings (id, company_id, regulation_id, framework, applicability_status, readiness_status, missing_fields, notes, is_sample_data)
 values
   (

@@ -115,7 +115,7 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   className="pl-9"
-                  placeholder="sustainability@abcsteel.in"
+                  placeholder="sustainability@bhadravatisteel.in"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

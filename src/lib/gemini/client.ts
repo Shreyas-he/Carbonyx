@@ -430,7 +430,7 @@ export async function analyze_company_emissions(params: {
           },
         ],
         narrative_summary:
-          "Demo Mode Grounded Analysis: Based strictly on ABC Steel Manufacturing Pvt. Ltd.'s stored activity records and deterministic emission calculations, Scope 1 thermal coal and Scope 2 grid electricity dominate total emissions. Closing CBAM precursor gaps and verifying coal NCV are the highest-leverage next steps.",
+          "Demo Mode Grounded Analysis: Based strictly on Bhadravati Steel Manufacturing Ltd.'s stored activity records and deterministic emission calculations, Scope 1 thermal coal and Scope 2 grid electricity dominate total emissions. Closing CBAM precursor gaps and verifying coal NCV are the highest-leverage next steps.",
         data_grounding_note:
           "Generated in Demo Mode using only deterministic figures stored in Carbonnyx. Carbonnyx is a reporting-assistance tool and does not issue official compliance certification.",
       },

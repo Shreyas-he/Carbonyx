@@ -51,7 +51,7 @@ const SECONDARY_NAV: NavItem[] = [
 
 export function AppShell({
   children,
-  companyName = "ABC Steel Manufacturing Pvt. Ltd.",
+  companyName = "Bhadravati Steel Manufacturing Ltd.",
   reportingPeriod = "FY 2025-26",
   headerRight,
 }: {

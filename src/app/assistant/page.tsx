@@ -21,7 +21,7 @@ const SCRIPTED_DEMO_QUESTION =
 
 const QUICK_PROMPTS = [
   SCRIPTED_DEMO_QUESTION,
-  "Which activity contributes most to ABC Steel's emissions?",
+  "Which activity contributes most to Bhadravati Steel's emissions?",
   "Why did emissions increase across recent months?",
   "What is missing for EU CBAM reporting for German exports?",
   "How can the company reduce emissions effectively?",
@@ -154,8 +154,8 @@ export default function AssistantPage() {
               Gemini Environmental Intelligence Assistant
             </h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Queries ABC Steel Manufacturing&apos;s stored activity records, deterministic
-              emissions, and curated EU CBAM / SEBI BRSR / India CCTS rules.
+              Queries Bhadravati Steel Manufacturing Ltd.&apos;s stored activity records,
+              deterministic emissions, and curated EU CBAM / SEBI BRSR / India CCTS rules.
             </p>
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function AssistantPage() {
               <div className="h-64 flex flex-col items-center justify-center text-center space-y-2 text-muted-foreground">
                 <Bot className="h-10 w-10 text-leaf/80" />
                 <p className="text-sm font-medium text-foreground">
-                  Ready to analyze ABC Steel Manufacturing Pvt. Ltd.
+                  Ready to analyze Bhadravati Steel Manufacturing Ltd.
                 </p>
                 <p className="text-xs max-w-md">
                   Click the starred demo prompt above or type your own question below to
@@ -415,7 +415,7 @@ export default function AssistantPage() {
               <Input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask about ABC Steel's emissions, reporting gaps, CBAM, BRSR, or reduction actions..."
+                placeholder="Ask about Bhadravati Steel's emissions, reporting gaps, CBAM, BRSR, or reduction actions..."
                 disabled={loading}
               />
               <AnimatedButton

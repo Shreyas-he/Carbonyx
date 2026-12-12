@@ -16,7 +16,7 @@ export const DEMO_COMPANY_ID = "11111111-1111-4111-8111-111111111111";
 
 export const SEED_COMPANY: Company = {
   id: DEMO_COMPANY_ID,
-  name: "ABC Steel Manufacturing Pvt. Ltd.",
+  name: "Bhadravati Steel Manufacturing Ltd.",
   industry: "Steel Manufacturing",
   location: "Ballari, Karnataka, India",
   country: "India",

@@ -9,6 +9,7 @@ async function generateElectricityBill() {
   const fontReg = await pdf.embedFont(StandardFonts.Helvetica);
 
   const darkGreen = rgb(0.04, 0.22, 0.15);
+  const accent = rgb(0.12, 0.55, 0.36);
   const slate = rgb(0.25, 0.3, 0.28);
   const warn = rgb(0.75, 0.45, 0.08);
 
@@ -68,7 +69,7 @@ async function generateElectricityBill() {
     font: fontBold,
     color: accent,
   });
-  drawRow("Consumer Name:", "ABC Steel Manufacturing Pvt. Ltd.", 648, true);
+  drawRow("Consumer Name:", "Bhadravati Steel Manufacturing Ltd.", 648, true);
   drawRow("Facility / Installation:", "Ballari Electric Arc & Rolling Plant, Plot 14, KIADB", 630);
   drawRow("Account / RR Number:", "BLR-HT2A-88412", 612);
   drawRow("Bill / Invoice Number:", "GESCOM/BLR/2026-02/009481", 594);
@@ -184,7 +185,7 @@ async function generateBackupDieselInvoice() {
     });
   };
 
-  drawRow("Buyer:", "ABC Steel Manufacturing Pvt. Ltd.", 652, true);
+  drawRow("Buyer:", "Bhadravati Steel Manufacturing Ltd.", 652, true);
   drawRow("Delivery Plant:", "Ballari Electric Arc & Rolling Plant, Karnataka", 634);
   drawRow("Supplier:", "IndianOil Corporation Ltd. (Hubballi Terminal)", 616, true);
   drawRow("Invoice Date:", "2026-02-24", 598, true);
