@@ -8,7 +8,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Editorial slab-serif wordmark for Carbonnyx matching the bold flared-serif display style.
+ * Editorial slab-serif wordmark for Carbonyx matching the bold flared-serif display style.
  */
 export function BrandLogo({ className, size = "md", subtitle }: BrandLogoProps) {
   const sizeClass =
@@ -29,7 +29,7 @@ export function BrandLogo({ className, size = "md", subtitle }: BrandLogoProps) 
         }}
         className={cn("text-foreground tracking-tight", sizeClass)}
       >
-        Carbonnyx
+        Carbonyx
       </span>
       {subtitle && (
         <span className="text-[9.5px] font-sans font-medium uppercase tracking-[0.16em] text-muted-foreground mt-1">

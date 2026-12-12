@@ -1,4 +1,4 @@
--- Carbonnyx Seed Data for Demo Company: Bhadravati Steel Manufacturing Ltd.
+-- Carbonyx Seed Data for Demo Company: Bhadravati Steel Manufacturing Ltd.
 -- All activity and compliance figures below are ILLUSTRATIVE SAMPLE DATA for FY 2025-26.
 
 insert into public.companies (id, name, industry, location, country, export_destination, reporting_period, cin_or_gstin, is_sample_data)

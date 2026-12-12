@@ -16,7 +16,7 @@ export default function DashboardPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-transparent text-muted-foreground flex items-center justify-center text-sm">
-          Loading Carbonnyx Dashboard...
+          Loading Carbonyx Dashboard...
         </div>
       }
     >

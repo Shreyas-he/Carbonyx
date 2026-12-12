@@ -85,7 +85,7 @@ export default function LandingPage() {
           </div>
 
           <p className="text-xs text-muted-foreground border-l-2 border-warning pl-3">
-            <strong>Compliance Notice:</strong> Carbonnyx is a reporting-assistance platform.
+            <strong>Compliance Notice:</strong> Carbonyx is a reporting-assistance platform.
             It prepares structured activity records and draft reports, and does not provide
             official government certification or guarantee regulatory compliance.
           </p>

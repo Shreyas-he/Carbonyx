@@ -71,12 +71,12 @@ export async function POST(req: Request) {
       reporting_gaps: aiSummary.data.reporting_gaps,
       recommendations: aiSummary.data.recommendations,
       methodology_notes: [
-        "All carbon figures are computed deterministically via Emissions = Activity Data × Emission Factor in Carbonnyx's TypeScript calculation engine.",
+        "All carbon figures are computed deterministically via Emissions = Activity Data × Emission Factor in Carbonyx's TypeScript calculation engine.",
         "Scope 2 grid electricity uses CEA CO2 Baseline Database v19.0 (0.716 kg CO2e/kWh); diesel uses IPCC 2006 / MoEFCC default (2.68 kg CO2e/litre).",
         "Thermal coal (2,420 kg CO2e/tonne) and road freight (0.105 kg CO2e/tonne-km) use illustrative placeholder factors pending lab NCV & carrier verification.",
       ],
       disclaimer:
-        "COMPLIANCE NOTICE: Carbonnyx is a reporting-assistance platform. This draft report does not constitute official EU CBAM, SEBI BRSR, or India CCTS certification.",
+        "COMPLIANCE NOTICE: Carbonyx is a reporting-assistance platform. This draft report does not constitute official EU CBAM, SEBI BRSR, or India CCTS certification.",
       includes_sample_data: summary.kpis.sample_records_count > 0,
       ai_mode: aiSummary.mode,
     };
