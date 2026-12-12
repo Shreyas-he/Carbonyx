@@ -14,7 +14,6 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [status, setStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const supabaseReady = isSupabasePublicConfigured();
@@ -33,15 +32,9 @@ export default function LoginPage() {
     try {
       const client = createBrowserSupabaseClient();
       if (!client) return;
-      if (mode === "signin") {
-        const { error } = await client.auth.signInWithPassword({ email, password });
-        if (error) setStatus(error.message);
-        else router.push("/dashboard");
-      } else {
-        const { error } = await client.auth.signUp({ email, password });
-        if (error) setStatus(error.message);
-        else setStatus("Check your email for confirmation link.");
-      }
+      const { error } = await client.auth.signInWithPassword({ email, password });
+      if (error) setStatus(error.message);
+      else router.push("/dashboard");
     } finally {
       setLoading(false);
     }
@@ -60,7 +53,7 @@ export default function LoginPage() {
               {supabaseReady ? "Supabase Auth Active" : "Demo Sandbox Auth"}
             </Badge>
           </div>
-          <CardTitle>{mode === "signin" ? "Sign in to Workspace" : "Register Organization"}</CardTitle>
+          <CardTitle>Sign in to Workspace</CardTitle>
           <CardDescription>
             Company-scoped Row Level Security protects uploaded bills and emission ledgers.
           </CardDescription>
@@ -105,23 +98,9 @@ export default function LoginPage() {
             )}
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading
-                ? "Authenticating..."
-                : mode === "signin"
-                ? "Sign In with Supabase"
-                : "Create Account"}
+              {loading ? "Authenticating..." : "Sign In with Supabase"}
             </Button>
           </form>
-
-          <div className="flex items-center justify-between text-xs text-[#9AAFA4]">
-            <button
-              type="button"
-              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-              className="hover:text-[#20C982] cursor-pointer"
-            >
-              {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
-            </button>
-          </div>
 
           <div className="pt-3 border-t border-[#254638]">
             <Link href="/dashboard">
