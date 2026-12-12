@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,12 +39,12 @@ export function PrototypePage({
           </Link>
         </div>
 
-        <Card className="border-warning/40 bg-warning/5">
-          <CardContent className="p-4 flex items-start gap-3 text-sm text-warning">
-            <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
+        <Card className="bg-secondary/50">
+          <CardContent className="p-4 flex items-start gap-3 text-sm text-foreground">
+            <Info className="h-5 w-5 text-leaf shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold">Prototype Preview — Reporting-Assistance Shell</p>
-              <p className="text-xs text-foreground/80 mt-0.5">
+              <p className="font-semibold">Prototype Preview — Reporting-Assistance Module</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 {disclaimer ??
                   "This secondary route is a prototype foundation outside the 5-minute core demo workflow. For live extraction, deterministic calculation, AI gap analysis, and PDF export, use the 5 core workspace modules."}
               </p>

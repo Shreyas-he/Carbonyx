@@ -16,7 +16,7 @@ import {
   Leaf,
   Scale,
   Settings,
-  ShieldAlert,
+  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -174,10 +174,9 @@ export function AppShell({
         {/* Compliance Footer Notice */}
         <div className="p-3 border-t border-border bg-secondary/40 shrink-0">
           <div className="flex items-start gap-2 text-[11px] text-muted-foreground leading-snug">
-            <ShieldAlert className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
+            <ShieldCheck className="h-3.5 w-3.5 text-leaf shrink-0 mt-0.5" />
             <span>
-              Reporting-assistance tool only. Does not grant official CBAM, BRSR, or CCTS
-              certification.
+              Reporting-assistance workspace for CBAM, BRSR &amp; CCTS preparation (pre-audit drafts).
             </span>
           </div>
         </div>

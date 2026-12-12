@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  AlertTriangle,
   Download,
   Eye,
   FileText,
@@ -223,18 +222,16 @@ export default function ReportsPage() {
                 </div>
               ) : (
                 <div className="space-y-5 rounded-[var(--radius)] border border-border bg-background/70 p-5">
-                  <div className="rounded-[var(--radius)] border border-warning/50 bg-warning/10 p-3 flex items-start gap-2.5 text-xs text-warning">
-                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">
-                        DRAFT REPORT — REPORTING ASSISTANCE ONLY (NOT OFFICIAL CERTIFICATION)
-                      </p>
-                      <p className="text-foreground/80 mt-0.5">
-                        {selectedReport.report_payload.includes_sample_data
-                          ? "This draft combines illustrative sample activity records with user-confirmed uploads."
-                          : "Prepared from user-confirmed records; independent third-party audit is required for formal CBAM/CCTS filings."}
-                      </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/70">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="secondary">Draft Report</Badge>
+                      {selectedReport.report_payload.includes_sample_data && (
+                        <Badge variant="outline">Includes Sample & Confirmed Data</Badge>
+                      )}
                     </div>
+                    <span className="text-[11px] text-muted-foreground">
+                      Prepared for internal review &amp; pre-audit disclosure
+                    </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
