@@ -7,6 +7,7 @@ import { ArrowRight, Leaf, Lock, Mail, User } from "lucide-react";
 import { createBrowserSupabaseClient, isSupabasePublicConfigured } from "@/lib/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -170,13 +171,13 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <div className="pt-3 border-t border-border">
-            <Link href="/dashboard">
-              <Button variant="outline" className="w-full">
-                Continue to ABC Steel Demo Workspace
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
+          <div className="pt-3 border-t border-border flex justify-center">
+            <LiquidMetalButton
+              label="Continue to Demo Workspace"
+              icon={<ArrowRight className="h-4 w-4 text-leaf" />}
+              width={256}
+              onClick={() => router.push("/dashboard")}
+            />
           </div>
         </CardContent>
       </Card>

@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { AnimatedButton } from "@/components/ui/animated-gradient-button";
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -44,12 +45,10 @@ export default function LandingPage() {
             >
               Sign In
             </Link>
-            <Link
-              href="/dashboard"
-              className="text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 px-4 py-1.5 rounded-[var(--radius)] transition-opacity"
-            >
-              Open Workspace
-            </Link>
+            <LiquidMetalButton
+              label="Open Workspace"
+              onClick={() => router.push("/dashboard")}
+            />
           </div>
         </div>
       </header>
@@ -81,13 +80,11 @@ export default function LandingPage() {
               iconRight={<ArrowRight className="h-5 w-5" />}
               onClick={() => router.push("/dashboard")}
             />
-            <Link
-              href="/documents"
-              className="inline-flex items-center gap-2 rounded-[var(--radius)] border border-border bg-card/90 px-5 py-3 text-sm font-medium text-foreground hover:border-ring/50 hover:bg-accent transition-colors"
-            >
-              <FileSpreadsheet className="h-4 w-4 text-leaf" />
-              Upload Sample Electricity Bill
-            </Link>
+            <LiquidMetalButton
+              label="Upload Sample Bill"
+              icon={<FileSpreadsheet className="h-4 w-4 text-leaf" />}
+              onClick={() => router.push("/documents")}
+            />
           </div>
 
           <p className="text-xs text-muted-foreground border-l-2 border-warning pl-3">

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { AnimatedButton } from "@/components/ui/animated-gradient-button";
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -121,9 +122,10 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
           </div>
 
           <div className="flex items-center gap-3">
-            <Link href="/reports">
-              <Button variant="outline">View Reports</Button>
-            </Link>
+            <LiquidMetalButton
+              label="View Reports"
+              onClick={() => router.push("/reports")}
+            />
             <AnimatedButton
               variant="gradient"
               label="Upload Document"
