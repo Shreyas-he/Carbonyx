@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Leaf, Lock, Mail } from "lucide-react";
+import { ArrowRight, Leaf, Lock, Mail, User } from "lucide-react";
 import { createBrowserSupabaseClient, isSupabasePublicConfigured } from "@/lib/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,10 @@ import { Input, Label } from "@/components/ui/input";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [status, setStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const supabaseReady = isSupabasePublicConfigured();
@@ -32,9 +34,30 @@ export default function LoginPage() {
     try {
       const client = createBrowserSupabaseClient();
       if (!client) return;
-      const { error } = await client.auth.signInWithPassword({ email, password });
-      if (error) setStatus(error.message);
-      else router.push("/dashboard");
+
+      if (mode === "signin") {
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) setStatus(error.message);
+        else router.push("/dashboard");
+      } else {
+        const res = await fetch("/api/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, fullName }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setStatus(data.error || "Sign up failed.");
+          return;
+        }
+
+        const { error: signInErr } = await client.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (signInErr) setStatus(signInErr.message);
+        else router.push("/dashboard");
+      }
     } finally {
       setLoading(false);
     }
@@ -53,13 +76,32 @@ export default function LoginPage() {
               {supabaseReady ? "Supabase Auth Active" : "Demo Sandbox Auth"}
             </Badge>
           </div>
-          <CardTitle>Sign in to Workspace</CardTitle>
+          <CardTitle>
+            {mode === "signin" ? "Sign in to Workspace" : "Create Workspace Account"}
+          </CardTitle>
           <CardDescription>
             Company-scoped Row Level Security protects uploaded bills and emission ledgers.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <form onSubmit={handleAuth} className="space-y-3">
+            {mode === "signup" && (
+              <div className="space-y-1">
+                <Label htmlFor="full-name">Full Name</Label>
+                <div className="relative">
+                  <User className="h-4 w-4 text-[#9AAFA4] absolute left-3 top-3" />
+                  <Input
+                    id="full-name"
+                    type="text"
+                    className="pl-9"
+                    placeholder="Ananya Sharma"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                  />
+                </div>
+              </div>
+            )}
+
             <div className="space-y-1">
               <Label htmlFor="email">Work Email</Label>
               <div className="relative">
@@ -86,6 +128,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  minLength={6}
                   required
                 />
               </div>
@@ -98,9 +141,30 @@ export default function LoginPage() {
             )}
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Authenticating..." : "Sign In with Supabase"}
+              {loading
+                ? mode === "signin"
+                  ? "Signing in..."
+                  : "Creating account..."
+                : mode === "signin"
+                ? "Sign In with Supabase"
+                : "Create Account & Sign In"}
             </Button>
           </form>
+
+          <div className="flex items-center justify-between text-xs text-[#9AAFA4]">
+            <button
+              type="button"
+              onClick={() => {
+                setStatus(null);
+                setMode(mode === "signin" ? "signup" : "signin");
+              }}
+              className="hover:text-[#20C982] cursor-pointer"
+            >
+              {mode === "signin"
+                ? "Need an account? Sign up"
+                : "Already have an account? Sign in"}
+            </button>
+          </div>
 
           <div className="pt-3 border-t border-[#254638]">
             <Link href="/dashboard">
