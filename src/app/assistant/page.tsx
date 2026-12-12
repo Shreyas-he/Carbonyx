@@ -76,7 +76,11 @@ interface ChatMessage {
   mode?: "gemini" | "demo_fallback";
   modelUsed?: string;
   responseType?: "analysis" | "regulatory" | "recommendations" | "gaps";
-  payload?: AnalysisPayload | RegulatoryPayload | RecommendationsPayload | { gaps: AnalysisPayload["identified_gaps"] };
+  payload?:
+    | AnalysisPayload
+    | RegulatoryPayload
+    | RecommendationsPayload
+    | { gaps: AnalysisPayload["identified_gaps"] };
 }
 
 export default function AssistantPage() {
@@ -146,10 +150,10 @@ export default function AssistantPage() {
               <Badge variant="default">Grounded in Stored Data</Badge>
               <Badge variant="secondary">Zero Invented Figures</Badge>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Gemini Environmental Intelligence Assistant
             </h1>
-            <p className="text-sm text-[#9AAFA4] mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Queries ABC Steel Manufacturing&apos;s stored activity records, deterministic
               emissions, and curated EU CBAM / SEBI BRSR / India CCTS rules.
             </p>
@@ -157,10 +161,10 @@ export default function AssistantPage() {
         </div>
 
         {/* Prompt Suggestions */}
-        <Card className="bg-[#0D251C]">
+        <Card className="bg-secondary/60">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#20C982]" />
+              <Sparkles className="h-4 w-4 text-leaf" />
               Demo & Diagnostic Prompts
             </CardTitle>
             <CardDescription>
@@ -177,10 +181,10 @@ export default function AssistantPage() {
                   setQuestion(p);
                   void submitQuestion(p);
                 }}
-                className={`text-left text-xs rounded-lg border px-3 py-2 transition-colors cursor-pointer ${
+                className={`text-left text-xs rounded-[var(--radius)] border px-3 py-2 transition-colors cursor-pointer ${
                   idx === 0
-                    ? "border-[#20C982]/50 bg-[#20C982]/10 text-[#8DE0B5] hover:bg-[#20C982]/20 font-medium"
-                    : "border-[#254638] bg-[#102D22] text-[#F4F8F5] hover:border-[#20C982]/40"
+                    ? "border-primary/40 bg-primary/10 text-foreground hover:bg-primary/15 font-semibold"
+                    : "border-border bg-card text-foreground hover:bg-accent"
                 }`}
               >
                 {idx === 0 ? `★ Demo Script: ${p}` : p}
@@ -193,9 +197,9 @@ export default function AssistantPage() {
         <Card className="min-h-[380px] flex flex-col">
           <CardContent className="p-5 flex-1 space-y-5">
             {messages.length === 0 ? (
-              <div className="h-64 flex flex-col items-center justify-center text-center space-y-2 text-[#9AAFA4]">
-                <Bot className="h-10 w-10 text-[#20C982]/70" />
-                <p className="text-sm font-medium text-[#F4F8F5]">
+              <div className="h-64 flex flex-col items-center justify-center text-center space-y-2 text-muted-foreground">
+                <Bot className="h-10 w-10 text-leaf/80" />
+                <p className="text-sm font-medium text-foreground">
                   Ready to analyze ABC Steel Manufacturing Pvt. Ltd.
                 </p>
                 <p className="text-xs max-w-md">
@@ -208,45 +212,43 @@ export default function AssistantPage() {
                 <div key={m.id} className="space-y-3">
                   {m.role === "user" ? (
                     <div className="flex items-start justify-end gap-3">
-                      <div className="rounded-xl bg-[#20C982]/15 border border-[#20C982]/40 px-4 py-2.5 text-sm text-[#F4F8F5] max-w-2xl">
+                      <div className="rounded-[var(--radius)] bg-primary text-primary-foreground px-4 py-2.5 text-sm max-w-2xl shadow-sm">
                         {m.text}
                       </div>
-                      <div className="h-8 w-8 rounded-lg bg-[#0D251C] border border-[#254638] flex items-center justify-center shrink-0">
-                        <User className="h-4 w-4 text-[#8DE0B5]" />
+                      <div className="h-8 w-8 rounded-[var(--radius)] bg-secondary border border-border flex items-center justify-center shrink-0">
+                        <User className="h-4 w-4 text-foreground" />
                       </div>
                     </div>
                   ) : (
                     <div className="flex items-start gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-[#20C982]/15 border border-[#20C982]/40 flex items-center justify-center shrink-0 mt-0.5">
-                        <Bot className="h-4 w-4 text-[#20C982]" />
+                      <div className="h-8 w-8 rounded-[var(--radius)] bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 mt-0.5">
+                        <Bot className="h-4 w-4 text-leaf" />
                       </div>
-                      <div className="flex-1 space-y-4 rounded-xl border border-[#254638] bg-[#0D251C] p-4">
+                      <div className="flex-1 space-y-4 rounded-[var(--radius)] border border-border bg-secondary/45 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#8DE0B5]">
+                          <span className="text-xs font-semibold text-leaf">
                             Verdantiq Environmental Intelligence
                           </span>
-                          <Badge
-                            variant={m.mode === "gemini" ? "default" : "warning"}
-                          >
+                          <Badge variant={m.mode === "gemini" ? "default" : "warning"}>
                             {m.mode === "gemini"
                               ? `Gemini AI (${m.modelUsed})`
                               : "Demo Mode Grounded Fallback"}
                           </Badge>
                         </div>
 
-                        <p className="text-sm text-[#F4F8F5] leading-relaxed">{m.text}</p>
+                        <p className="text-sm text-foreground leading-relaxed">{m.text}</p>
 
                         {/* Structured Analysis View */}
                         {m.responseType === "analysis" && m.payload && "main_findings" in m.payload && (
                           <div className="space-y-4 pt-1">
                             <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4] mb-2">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Main Findings
                               </h4>
-                              <ul className="space-y-1.5 text-xs text-[#F4F8F5]">
+                              <ul className="space-y-1.5 text-xs text-foreground">
                                 {m.payload.main_findings.map((f) => (
                                   <li key={f} className="flex items-start gap-2">
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-[#20C982] shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-leaf shrink-0 mt-0.5" />
                                     <span>{f}</span>
                                   </li>
                                 ))}
@@ -254,22 +256,22 @@ export default function AssistantPage() {
                             </div>
 
                             <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4] mb-2">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Emission Breakdown (Stored Calculations)
                               </h4>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                 {m.payload.emission_breakdown.map((item) => (
                                   <div
                                     key={`${item.category}-${item.scope}`}
-                                    className="rounded-lg border border-[#254638] bg-[#102D22] p-3 text-xs"
+                                    className="rounded-[var(--radius)] border border-border bg-card p-3 text-xs"
                                   >
                                     <div className="flex justify-between font-semibold">
-                                      <span className="text-[#F4F8F5]">{item.category}</span>
-                                      <span className="text-[#20C982]">
+                                      <span className="text-foreground">{item.category}</span>
+                                      <span className="text-leaf">
                                         {item.tco2e.toLocaleString("en-US")} tCO2e ({item.share_percent}%)
                                       </span>
                                     </div>
-                                    <p className="text-[11px] text-[#9AAFA4] mt-1">
+                                    <p className="text-[11px] text-muted-foreground mt-1">
                                       {item.scope} · {item.note}
                                     </p>
                                   </div>
@@ -278,17 +280,17 @@ export default function AssistantPage() {
                             </div>
 
                             <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4] mb-2">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Identified Reporting Gaps
                               </h4>
                               <div className="space-y-2">
                                 {m.payload.identified_gaps.map((g) => (
                                   <div
                                     key={g.gap_title}
-                                    className="rounded-lg border border-[#E9B44C]/30 bg-[#071A14] p-3 text-xs"
+                                    className="rounded-[var(--radius)] border border-warning/35 bg-card p-3 text-xs"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-semibold text-[#F4F8F5]">
+                                      <span className="font-semibold text-foreground">
                                         {g.gap_title}
                                       </span>
                                       <div className="flex items-center gap-1.5">
@@ -302,66 +304,70 @@ export default function AssistantPage() {
                                         </Badge>
                                       </div>
                                     </div>
-                                    <p className="text-[#9AAFA4] mt-1">{g.explanation}</p>
+                                    <p className="text-muted-foreground mt-1">{g.explanation}</p>
                                   </div>
                                 ))}
                               </div>
                             </div>
 
                             <div>
-                              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4] mb-2">
+                              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Recommended Actions
                               </h4>
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                                 {m.payload.recommended_actions.map((a) => (
                                   <div
                                     key={a.action}
-                                    className="rounded-lg border border-[#254638] bg-[#102D22] p-3 text-xs space-y-1"
+                                    className="rounded-[var(--radius)] border border-border bg-card p-3 text-xs space-y-1"
                                   >
-                                    <p className="font-semibold text-[#8DE0B5]">{a.action}</p>
-                                    <p className="text-[#9AAFA4]">{a.impact}</p>
+                                    <p className="font-semibold text-foreground">{a.action}</p>
+                                    <p className="text-muted-foreground">{a.impact}</p>
                                     <Badge variant="secondary">{a.timeframe}</Badge>
                                   </div>
                                 ))}
                               </div>
                             </div>
 
-                            <div className="flex items-start gap-2 text-[11px] text-[#9AAFA4] border-t border-[#254638] pt-2">
-                              <ShieldAlert className="h-3.5 w-3.5 text-[#E9B44C] shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-2 text-[11px] text-muted-foreground border-t border-border pt-2">
+                              <ShieldAlert className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
                               <span>{m.payload.data_grounding_note}</span>
                             </div>
                           </div>
                         )}
 
                         {/* Regulatory QA View */}
-                        {m.responseType === "regulatory" && m.payload && "applicable_requirements" in m.payload && (
-                          <div className="space-y-3 text-xs pt-1">
-                            <Badge variant="default">{m.payload.framework}</Badge>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
-                                <p className="font-semibold text-[#8DE0B5] mb-1.5">
-                                  Applicable Data Requirements
-                                </p>
-                                <ul className="space-y-1 text-[#F4F8F5]">
-                                  {m.payload.applicable_requirements.map((req) => (
-                                    <li key={req}>• {req}</li>
-                                  ))}
-                                </ul>
+                        {m.responseType === "regulatory" &&
+                          m.payload &&
+                          "applicable_requirements" in m.payload && (
+                            <div className="space-y-3 text-xs pt-1">
+                              <Badge variant="default">{m.payload.framework}</Badge>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div className="rounded-[var(--radius)] border border-border bg-card p-3">
+                                  <p className="font-semibold text-leaf mb-1.5">
+                                    Applicable Data Requirements
+                                  </p>
+                                  <ul className="space-y-1 text-foreground">
+                                    {m.payload.applicable_requirements.map((req) => (
+                                      <li key={req}>• {req}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                                <div className="rounded-[var(--radius)] border border-warning/35 bg-card p-3">
+                                  <p className="font-semibold text-warning mb-1.5">
+                                    Missing Company Data
+                                  </p>
+                                  <ul className="space-y-1 text-foreground">
+                                    {m.payload.missing_company_data.map((miss) => (
+                                      <li key={miss}>• {miss}</li>
+                                    ))}
+                                  </ul>
+                                </div>
                               </div>
-                              <div className="rounded-lg border border-[#E9B44C]/30 bg-[#071A14] p-3">
-                                <p className="font-semibold text-[#E9B44C] mb-1.5">
-                                  Missing Company Data
-                                </p>
-                                <ul className="space-y-1 text-[#F4F8F5]">
-                                  {m.payload.missing_company_data.map((miss) => (
-                                    <li key={miss}>• {miss}</li>
-                                  ))}
-                                </ul>
-                              </div>
+                              <p className="text-[11px] text-muted-foreground">
+                                {m.payload.caveats}
+                              </p>
                             </div>
-                            <p className="text-[11px] text-[#9AAFA4]">{m.payload.caveats}</p>
-                          </div>
-                        )}
+                          )}
 
                         {/* Recommendations View */}
                         {m.responseType === "recommendations" &&
@@ -371,14 +377,14 @@ export default function AssistantPage() {
                               {m.payload.prioritized_actions.map((act) => (
                                 <div
                                   key={act.title}
-                                  className="rounded-lg border border-[#254638] bg-[#102D22] p-3 text-xs space-y-1.5"
+                                  className="rounded-[var(--radius)] border border-border bg-card p-3 text-xs space-y-1.5"
                                 >
                                   <div className="flex items-center justify-between gap-1">
                                     <Badge variant="outline">{act.target_scope}</Badge>
                                     <Badge variant="default">{act.estimated_feasibility}</Badge>
                                   </div>
-                                  <p className="font-semibold text-[#F4F8F5]">{act.title}</p>
-                                  <p className="text-[#9AAFA4]">{act.rationale}</p>
+                                  <p className="font-semibold text-foreground">{act.title}</p>
+                                  <p className="text-muted-foreground">{act.rationale}</p>
                                 </div>
                               ))}
                             </div>
@@ -392,9 +398,9 @@ export default function AssistantPage() {
           </CardContent>
 
           {/* Input Bar */}
-          <div className="border-t border-[#254638] p-4 bg-[#0D251C] rounded-b-xl space-y-2">
+          <div className="border-t border-border p-4 bg-secondary/50 rounded-b-[var(--radius)] space-y-2">
             {error && (
-              <div className="text-xs text-[#E36D6D] flex items-center gap-1.5">
+              <div className="text-xs text-destructive flex items-center gap-1.5">
                 <AlertCircle className="h-3.5 w-3.5" />
                 {error}
               </div>

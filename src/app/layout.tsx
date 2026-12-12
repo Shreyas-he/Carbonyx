@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { VerdantiqBackground } from "@/components/layout/VerdantiqBackground";
 import "./globals.css";
 
@@ -14,10 +15,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark h-full antialiased">
-      <body className="min-h-full bg-[#071A14] text-[#F4F8F5] font-sans selection:bg-[#20C982]/30 selection:text-[#F4F8F5] relative">
-        <VerdantiqBackground />
-        <div className="relative z-10 min-h-full flex flex-col">{children}</div>
+    <html lang="en" className="light h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full bg-background text-foreground font-sans selection:bg-primary/20 selection:text-foreground relative">
+        <ThemeProvider>
+          <VerdantiqBackground />
+          <div className="relative z-10 min-h-full flex flex-col">{children}</div>
+        </ThemeProvider>
       </body>
     </html>
   );

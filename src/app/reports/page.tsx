@@ -82,10 +82,10 @@ export default function ReportsPage() {
               <Badge variant="warning">Draft Reporting-Assistance Output</Badge>
               <Badge variant="secondary">PDF Preview & Download</Badge>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Sustainability & Carbon Reports
             </h1>
-            <p className="text-sm text-[#9AAFA4] mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Compile stored deterministic emission totals, AI executive summary,
               reporting gaps, and calculation assumptions into a downloadable PDF draft.
             </p>
@@ -101,7 +101,7 @@ export default function ReportsPage() {
         </div>
 
         {error && (
-          <div className="rounded-lg border border-[#E36D6D]/50 bg-[#E36D6D]/10 p-3 text-sm text-[#E36D6D]">
+          <div className="rounded-[var(--radius)] border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
             {error}
           </div>
         )}
@@ -119,9 +119,9 @@ export default function ReportsPage() {
             </CardHeader>
             <CardContent className="space-y-2.5">
               {loading ? (
-                <p className="text-xs text-[#9AAFA4]">Loading reports...</p>
+                <p className="text-xs text-muted-foreground">Loading reports...</p>
               ) : reports.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#254638] p-4 text-center text-xs text-[#9AAFA4]">
+                <div className="rounded-[var(--radius)] border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
                   No reports generated yet. Click <strong>Generate Report</strong> above to
                   compile your first draft PDF from live data.
                 </div>
@@ -133,24 +133,24 @@ export default function ReportsPage() {
                       key={rep.id}
                       type="button"
                       onClick={() => setSelectedReport(rep)}
-                      className={`w-full text-left rounded-lg border p-3 transition-colors cursor-pointer ${
+                      className={`w-full text-left rounded-[var(--radius)] border p-3 transition-colors cursor-pointer ${
                         active
-                          ? "border-[#20C982] bg-[#20C982]/10"
-                          : "border-[#254638] bg-[#0D251C] hover:border-[#20C982]/40"
+                          ? "border-primary bg-primary/10"
+                          : "border-border bg-secondary/50 hover:border-ring/40"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#F4F8F5] truncate">
+                        <span className="text-xs font-semibold text-foreground truncate">
                           {rep.reporting_period} Draft
                         </span>
                         <Badge variant="warning" className="text-[10px]">
                           Draft
                         </Badge>
                       </div>
-                      <p className="text-sm font-bold text-[#20C982] mt-1">
+                      <p className="text-sm font-bold text-leaf mt-1">
                         {Number(rep.total_emissions_tco2e).toLocaleString("en-US")} tCO2e
                       </p>
-                      <p className="text-[11px] text-[#9AAFA4] mt-0.5">
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
                         {new Date(rep.created_at).toLocaleString()}
                       </p>
                     </button>
@@ -166,7 +166,7 @@ export default function ReportsPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <CardTitle className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-[#20C982]" />
+                    <FileText className="h-4 w-4 text-leaf" />
                     {selectedReport ? selectedReport.title : "Report Preview"}
                   </CardTitle>
                   <CardDescription>
@@ -195,7 +195,7 @@ export default function ReportsPage() {
                     <a
                       href={`/api/reports/${selectedReport.id}/pdf`}
                       download
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#20C982] text-[#071A14] hover:bg-[#1ab573] px-3 py-1.5 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius)] bg-primary text-primary-foreground hover:opacity-90 px-3 py-1.5 text-xs font-semibold transition-opacity"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download PDF
@@ -207,14 +207,14 @@ export default function ReportsPage() {
 
             <CardContent>
               {!selectedReport ? (
-                <div className="h-72 flex flex-col items-center justify-center text-center text-[#9AAFA4] space-y-2 border border-dashed border-[#254638] rounded-xl">
-                  <FileText className="h-10 w-10 text-[#20C982]/60" />
-                  <p className="text-sm font-medium text-[#F4F8F5]">
+                <div className="h-72 flex flex-col items-center justify-center text-center text-muted-foreground space-y-2 border border-dashed border-border rounded-[var(--radius)]">
+                  <FileText className="h-10 w-10 text-leaf/70" />
+                  <p className="text-sm font-medium text-foreground">
                     Generate a report to inspect the in-app PDF preview
                   </p>
                 </div>
               ) : previewMode === "pdf" ? (
-                <div className="rounded-xl overflow-hidden border border-[#254638] bg-[#071A14]">
+                <div className="rounded-[var(--radius)] overflow-hidden border border-border bg-background">
                   <iframe
                     title="Verdantiq Draft PDF Preview"
                     src={`/api/reports/${selectedReport.id}/pdf?inline=1`}
@@ -222,14 +222,14 @@ export default function ReportsPage() {
                   />
                 </div>
               ) : (
-                <div className="space-y-5 rounded-xl border border-[#254638] bg-[#071A14] p-5">
-                  <div className="rounded-lg border border-[#E9B44C]/50 bg-[#E9B44C]/10 p-3 flex items-start gap-2.5 text-xs text-[#E9B44C]">
+                <div className="space-y-5 rounded-[var(--radius)] border border-border bg-background/70 p-5">
+                  <div className="rounded-[var(--radius)] border border-warning/50 bg-warning/10 p-3 flex items-start gap-2.5 text-xs text-warning">
                     <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold">
                         DRAFT REPORT — REPORTING ASSISTANCE ONLY (NOT OFFICIAL CERTIFICATION)
                       </p>
-                      <p className="text-[#F4F8F5]/80 mt-0.5">
+                      <p className="text-foreground/80 mt-0.5">
                         {selectedReport.report_payload.includes_sample_data
                           ? "This draft combines illustrative sample activity records with user-confirmed uploads."
                           : "Prepared from user-confirmed records; independent third-party audit is required for formal CBAM/CCTS filings."}
@@ -238,30 +238,30 @@ export default function ReportsPage() {
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
-                      <p className="text-[11px] text-[#9AAFA4]">Total Emissions</p>
-                      <p className="text-lg font-bold text-[#20C982]">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3">
+                      <p className="text-[11px] text-muted-foreground">Total Emissions</p>
+                      <p className="text-lg font-bold text-leaf">
                         {selectedReport.report_payload.totals.total_tco2e.toLocaleString("en-US")}{" "}
                         tCO2e
                       </p>
                     </div>
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
-                      <p className="text-[11px] text-[#9AAFA4]">Scope 1</p>
-                      <p className="text-lg font-bold text-[#F4F8F5]">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3">
+                      <p className="text-[11px] text-muted-foreground">Scope 1</p>
+                      <p className="text-lg font-bold text-foreground">
                         {selectedReport.report_payload.totals.scope1_tco2e.toLocaleString("en-US")}{" "}
                         t
                       </p>
                     </div>
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
-                      <p className="text-[11px] text-[#9AAFA4]">Scope 2</p>
-                      <p className="text-lg font-bold text-[#8DE0B5]">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3">
+                      <p className="text-[11px] text-muted-foreground">Scope 2</p>
+                      <p className="text-lg font-bold text-leaf">
                         {selectedReport.report_payload.totals.scope2_tco2e.toLocaleString("en-US")}{" "}
                         t
                       </p>
                     </div>
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
-                      <p className="text-[11px] text-[#9AAFA4]">Intensity</p>
-                      <p className="text-lg font-bold text-[#E9B44C]">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3">
+                      <p className="text-[11px] text-muted-foreground">Intensity</p>
+                      <p className="text-lg font-bold text-warning">
                         {selectedReport.report_payload.totals.emission_intensity_tco2e_per_tonne}{" "}
                         t/t
                       </p>
@@ -270,7 +270,7 @@ export default function ReportsPage() {
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         Executive Summary
                       </h4>
                       <Badge
@@ -285,28 +285,28 @@ export default function ReportsPage() {
                           : "Demo Mode Grounded Summary"}
                       </Badge>
                     </div>
-                    <p className="text-sm text-[#F4F8F5] leading-relaxed">
+                    <p className="text-sm text-foreground leading-relaxed">
                       {selectedReport.report_payload.executive_summary}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3.5">
-                      <h5 className="text-xs font-semibold uppercase tracking-wider text-[#E9B44C] mb-2">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3.5">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-warning mb-2">
                         Reporting Gaps
                       </h5>
-                      <ul className="space-y-1.5 text-xs text-[#F4F8F5]">
+                      <ul className="space-y-1.5 text-xs text-foreground">
                         {selectedReport.report_payload.reporting_gaps.map((g) => (
                           <li key={g}>• {g}</li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3.5">
-                      <h5 className="text-xs font-semibold uppercase tracking-wider text-[#8DE0B5] mb-2">
+                    <div className="rounded-[var(--radius)] border border-border bg-card p-3.5">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
                         Recommendations
                       </h5>
-                      <ul className="space-y-1.5 text-xs text-[#F4F8F5]">
+                      <ul className="space-y-1.5 text-xs text-foreground">
                         {selectedReport.report_payload.recommendations.map((r) => (
                           <li key={r}>• {r}</li>
                         ))}
@@ -314,11 +314,11 @@ export default function ReportsPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-[#254638] bg-[#0D251C] p-3.5">
-                    <h5 className="text-xs font-semibold uppercase tracking-wider text-[#9AAFA4] mb-1.5">
+                  <div className="rounded-[var(--radius)] border border-border bg-secondary/50 p-3.5">
+                    <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
                       Calculation Methodology & Assumptions
                     </h5>
-                    <ul className="space-y-1 text-xs text-[#9AAFA4]">
+                    <ul className="space-y-1 text-xs text-muted-foreground">
                       {selectedReport.report_payload.methodology_notes.map((n) => (
                         <li key={n}>• {n}</li>
                       ))}

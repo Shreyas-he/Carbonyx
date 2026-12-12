@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 interface NavItem {
   href: string;
@@ -61,19 +62,19 @@ export function AppShell({
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-transparent text-[#F4F8F5] flex">
+    <div className="min-h-screen bg-transparent text-foreground flex">
       {/* Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-[#254638] bg-[#0D251C]/88 backdrop-blur-md shrink-0">
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#254638]">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-border bg-card/88 backdrop-blur-md shrink-0">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-border">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="h-8 w-8 rounded-lg bg-[#20C982]/15 border border-[#20C982]/40 flex items-center justify-center text-[#20C982]">
+            <div className="h-8 w-8 rounded-[var(--radius)] bg-primary/10 border border-primary/25 flex items-center justify-center text-leaf">
               <Leaf className="h-4 w-4" />
             </div>
             <div>
-              <span className="font-semibold tracking-tight text-[#F4F8F5] block leading-none">
+              <span className="font-semibold tracking-tight text-foreground block leading-none">
                 Verdantiq
               </span>
-              <span className="text-[10px] text-[#8DE0B5] tracking-wider uppercase">
+              <span className="text-[10px] text-muted-foreground tracking-wider uppercase">
                 Env Intelligence
               </span>
             </div>
@@ -82,24 +83,24 @@ export function AppShell({
 
         <div className="p-4 flex-1 overflow-y-auto space-y-6">
           {/* Active Company Card */}
-          <div className="rounded-lg border border-[#254638] bg-[#102D22] p-3">
+          <div className="rounded-[var(--radius)] border border-border bg-secondary/70 p-3">
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-[10px] uppercase tracking-wider text-[#9AAFA4]">
+              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                 Active Entity
               </span>
               <Badge variant="warning" className="text-[10px] px-1.5 py-0">
                 Sample Seed
               </Badge>
             </div>
-            <p className="text-xs font-semibold text-[#F4F8F5] truncate">{companyName}</p>
-            <p className="text-[11px] text-[#9AAFA4] mt-0.5">
+            <p className="text-xs font-semibold text-foreground truncate">{companyName}</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
               Karnataka · Exports → Germany · {reportingPeriod}
             </p>
           </div>
 
           {/* Core Demo Workflow Navigation */}
           <div>
-            <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#9AAFA4]">
+            <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Core Platform
             </p>
             <nav className="space-y-1">
@@ -111,17 +112,17 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "flex items-center justify-between gap-2.5 rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors",
                       active
-                        ? "bg-[#20C982]/15 text-[#8DE0B5] border border-[#20C982]/30"
-                        : "text-[#9AAFA4] hover:text-[#F4F8F5] hover:bg-[#102D22]"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground hover:bg-accent"
                     )}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon
                         className={cn(
                           "h-4 w-4 shrink-0",
-                          active ? "text-[#20C982]" : "text-[#9AAFA4]"
+                          active ? "text-primary-foreground" : "text-muted-foreground"
                         )}
                       />
                       <span className="truncate">{item.label}</span>
@@ -134,7 +135,7 @@ export function AppShell({
 
           {/* Secondary / Prototype Modules */}
           <div>
-            <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#9AAFA4]">
+            <p className="px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Frameworks & Workspace
             </p>
             <nav className="space-y-1">
@@ -146,10 +147,10 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                      "flex items-center justify-between gap-2 rounded-[var(--radius)] px-3 py-1.5 text-xs font-medium transition-colors",
                       active
-                        ? "bg-[#20C982]/15 text-[#8DE0B5] border border-[#20C982]/30"
-                        : "text-[#9AAFA4] hover:text-[#F4F8F5] hover:bg-[#102D22]"
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground hover:bg-accent"
                     )}
                   >
                     <span className="flex items-center gap-2 min-w-0">
@@ -157,7 +158,7 @@ export function AppShell({
                       <span className="truncate">{item.label}</span>
                     </span>
                     {item.badge && (
-                      <span className="text-[10px] rounded px-1.5 py-0.2 bg-[#071A14] text-[#9AAFA4] border border-[#254638]">
+                      <span className="text-[10px] rounded px-1.5 py-0.2 bg-background/80 text-muted-foreground border border-border">
                         {item.badge}
                       </span>
                     )}
@@ -169,9 +170,9 @@ export function AppShell({
         </div>
 
         {/* Compliance Footer Notice */}
-        <div className="p-3 border-t border-[#254638] bg-[#071A14]/60">
-          <div className="flex items-start gap-2 text-[11px] text-[#9AAFA4] leading-snug">
-            <ShieldAlert className="h-3.5 w-3.5 text-[#E9B44C] shrink-0 mt-0.5" />
+        <div className="p-3 border-t border-border bg-secondary/40">
+          <div className="flex items-start gap-2 text-[11px] text-muted-foreground leading-snug">
+            <ShieldAlert className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
             <span>
               Reporting-assistance tool only. Does not grant official CBAM, BRSR, or CCTS
               certification.
@@ -183,10 +184,10 @@ export function AppShell({
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="h-16 border-b border-[#254638] bg-[#0D251C]/90 backdrop-blur px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="h-16 border-b border-border bg-card/85 backdrop-blur-md px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
-            <Link href="/" className="lg:hidden flex items-center gap-2 text-[#20C982] font-semibold">
-              <Leaf className="h-4 w-4" />
+            <Link href="/" className="lg:hidden flex items-center gap-2 text-foreground font-semibold">
+              <Leaf className="h-4 w-4 text-leaf" />
               Verdantiq
             </Link>
             <div className="hidden sm:flex items-center gap-2 overflow-x-auto">
@@ -197,28 +198,29 @@ export function AppShell({
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "lg:hidden px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap",
+                      "lg:hidden px-2.5 py-1 rounded-[var(--radius)] text-xs font-medium whitespace-nowrap",
                       active
-                        ? "bg-[#20C982]/20 text-[#8DE0B5]"
-                        : "text-[#9AAFA4] hover:text-[#F4F8F5]"
+                        ? "bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {item.label}
                   </Link>
                 );
               })}
-              <span className="hidden lg:inline-flex items-center gap-2 text-xs text-[#9AAFA4]">
-                <span className="h-2 w-2 rounded-full bg-[#20C982]" />
+              <span className="hidden lg:inline-flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="h-2 w-2 rounded-full bg-leaf" />
                 Deterministic Engine + Gemini Multimodal Extraction
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {headerRight}
+            <ThemeToggle />
             <Link
               href="/login"
-              className="text-xs text-[#9AAFA4] hover:text-[#F4F8F5] border border-[#254638] rounded-lg px-3 py-1.5 bg-[#102D22]"
+              className="text-xs text-foreground hover:bg-accent border border-border rounded-[var(--radius)] px-3 py-1.5 bg-card/80 transition-colors"
             >
               Auth / Demo
             </Link>

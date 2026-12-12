@@ -1,63 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  /* Verdantiq Forest-Green Design System Tokens */
-  --background-main: #071A14;
-  --background-secondary: #0D251C;
-  --card-background: #102D22;
-  --accent-primary: #20C982;
-  --accent-secondary: #8DE0B5;
-  --text-main: #F4F8F5;
-  --text-secondary: #9AAFA4;
-  --border-hex: #254638;
-  --warning-hex: #E9B44C;
-  --error-hex: #E36D6D;
-
+/* 21st.dev @serafimcloud/themes/zen-linen */
+:root,
+.light {
+  --background: #E9E4D8;
+  --foreground: #1E1E1E;
   /* HSL triplets for shadcn/ui & AnimatedButton compatibility (hsl(var(--primary) / ...)) */
-  --background: 160 58% 6%;
-  --foreground: 135 29% 96%;
-  --card: 157 48% 12%;
-  --card-foreground: 135 29% 96%;
-  --popover: 158 48% 10%;
-  --popover-foreground: 135 29% 96%;
-  --primary: 155 73% 46%;
-  --primary-foreground: 135 29% 96%;
-  --secondary: 158 48% 10%;
-  --secondary-foreground: 149 56% 72%;
-  --muted: 158 38% 13%;
-  --muted-foreground: 149 12% 65%;
-  --accent: 157 40% 15%;
-  --accent-foreground: 135 29% 96%;
-  --destructive: 0 68% 66%;
-  --destructive-foreground: 135 29% 96%;
-  --border: #254638;
-  --input: 155 31% 21%;
-  --ring: 155 73% 46%;
-  --warning: #E9B44C;
-  --error: #E36D6D;
-  --radius: 0.625rem;
+  --primary: 0 0% 18%;
+  --primary-foreground: 55 24% 87%;
+  --secondary: #D8D2C4;
+  --secondary-foreground: #1E1E1E;
+  --accent: #E6E4D7;
+  --accent-foreground: #1E1E1E;
+  --muted: #CFC8B8;
+  --muted-foreground: #5E5A52;
+  --card: #F4EFE4;
+  --card-foreground: #1E1E1E;
+  --popover: #F4EFE4;
+  --popover-foreground: #1E1E1E;
+  --border: #D2CBBB;
+  --input: #D2CBBB;
+  --ring: #2E2E2E;
+  --destructive: #DC2626;
+  --destructive-foreground: #F4EFE4;
+  --warning: #B45309;
+  --error: #DC2626;
+  --brand-leaf: #2D6A4F;
+  --chart-1: #2E2E2E;
+  --chart-2: #5E7A6B;
+  --chart-3: #B08948;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #141414;
+  --foreground: #E8E3DA;
+  /* HSL triplets for #D1CFC0 and #363636 */
+  --primary: 56 17% 79%;
+  --primary-foreground: 0 0% 21%;
+  --secondary: #222222;
+  --secondary-foreground: #E8E3DA;
+  --accent: #363636;
+  --accent-foreground: #E8E3DA;
+  --muted: #2A2A2A;
+  --muted-foreground: #8E8A83;
+  --card: #1C1C1C;
+  --card-foreground: #E8E3DA;
+  --popover: #1C1C1C;
+  --popover-foreground: #E8E3DA;
+  --border: #2C2C2C;
+  --input: #2C2C2C;
+  --ring: #D1CFC0;
+  --destructive: #EF4444;
+  --destructive-foreground: #E8E3DA;
+  --warning: #E0A44A;
+  --error: #EF4444;
+  --brand-leaf: #8FB8A2;
+  --chart-1: #D1CFC0;
+  --chart-2: #8FB8A2;
+  --chart-3: #C79A52;
+  --radius: 0.5rem;
 }
 
 @theme inline {
-  --color-background: var(--background-main);
-  --color-background-secondary: var(--background-secondary);
-  --color-card: var(--card-background);
-  --color-card-foreground: var(--text-main);
-  --color-foreground: var(--text-main);
-  --color-muted-foreground: var(--text-secondary);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: var(--background-secondary);
-  --color-secondary-foreground: var(--accent-secondary);
-  --color-accent: var(--accent-primary);
-  --color-accent-secondary: var(--accent-secondary);
-  --color-accent-foreground: var(--text-main);
-  --color-border: var(--border-hex);
-  --color-input: var(--border-hex);
-  --color-ring: hsl(var(--ring));
-  --color-warning: var(--warning-hex);
-  --color-error: var(--error-hex);
-  --color-destructive: var(--error-hex);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-leaf: var(--brand-leaf);
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --animate-gradient-x: gradient-x 3s ease infinite;
@@ -77,31 +103,37 @@
 }
 
 * {
-  border-color: var(--border-hex);
+  border-color: var(--border);
 }
 
 html,
 body {
-  background-color: var(--background-main);
-  color: var(--text-main);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
   color-scheme: dark;
 }
 
-/* Subtle custom scrollbars matching forest-green theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background-main);
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1d3a2e;
+  background: var(--muted);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #254638;
+  background: var(--muted-foreground);
 }

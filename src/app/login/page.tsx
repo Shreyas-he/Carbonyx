@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -64,17 +65,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#F4F8F5] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-transparent text-foreground flex items-center justify-center p-6">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <div className="flex items-center justify-between mb-2">
-            <Link href="/" className="flex items-center gap-2 text-[#20C982] font-bold">
-              <Leaf className="h-5 w-5" />
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <Link href="/" className="flex items-center gap-2 text-foreground font-bold">
+              <Leaf className="h-5 w-5 text-leaf" />
               Verdantiq
             </Link>
-            <Badge variant={supabaseReady ? "default" : "warning"}>
-              {supabaseReady ? "Supabase Auth Active" : "Demo Sandbox Auth"}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge variant={supabaseReady ? "default" : "warning"}>
+                {supabaseReady ? "Supabase Auth Active" : "Demo Sandbox Auth"}
+              </Badge>
+              <ThemeToggle />
+            </div>
           </div>
           <CardTitle>
             {mode === "signin" ? "Sign in to Workspace" : "Create Workspace Account"}
@@ -89,7 +93,7 @@ export default function LoginPage() {
               <div className="space-y-1">
                 <Label htmlFor="full-name">Full Name</Label>
                 <div className="relative">
-                  <User className="h-4 w-4 text-[#9AAFA4] absolute left-3 top-3" />
+                  <User className="h-4 w-4 text-muted-foreground absolute left-3 top-3" />
                   <Input
                     id="full-name"
                     type="text"
@@ -105,7 +109,7 @@ export default function LoginPage() {
             <div className="space-y-1">
               <Label htmlFor="email">Work Email</Label>
               <div className="relative">
-                <Mail className="h-4 w-4 text-[#9AAFA4] absolute left-3 top-3" />
+                <Mail className="h-4 w-4 text-muted-foreground absolute left-3 top-3" />
                 <Input
                   id="email"
                   type="email"
@@ -120,7 +124,7 @@ export default function LoginPage() {
             <div className="space-y-1">
               <Label htmlFor="password">Password</Label>
               <div className="relative">
-                <Lock className="h-4 w-4 text-[#9AAFA4] absolute left-3 top-3" />
+                <Lock className="h-4 w-4 text-muted-foreground absolute left-3 top-3" />
                 <Input
                   id="password"
                   type="password"
@@ -135,7 +139,7 @@ export default function LoginPage() {
             </div>
 
             {status && (
-              <p className="text-xs text-[#E9B44C] rounded-lg border border-[#E9B44C]/40 bg-[#E9B44C]/10 p-2.5">
+              <p className="text-xs text-warning rounded-[var(--radius)] border border-warning/40 bg-warning/10 p-2.5">
                 {status}
               </p>
             )}
@@ -151,14 +155,14 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="flex items-center justify-between text-xs text-[#9AAFA4]">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
             <button
               type="button"
               onClick={() => {
                 setStatus(null);
                 setMode(mode === "signin" ? "signup" : "signin");
               }}
-              className="hover:text-[#20C982] cursor-pointer"
+              className="hover:text-foreground cursor-pointer"
             >
               {mode === "signin"
                 ? "Need an account? Sign up"
@@ -166,7 +170,7 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <div className="pt-3 border-t border-[#254638]">
+          <div className="pt-3 border-t border-border">
             <Link href="/dashboard">
               <Button variant="outline" className="w-full">
                 Continue to ABC Steel Demo Workspace

@@ -21,7 +21,6 @@ export default function CalculatorPage() {
   const [results, setResults] = useState<EmissionResult[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Deterministic preview form
   const [activityType, setActivityType] = useState<DocumentActivityType>("electricity");
   const [quantity, setQuantity] = useState("485000");
   const [unit, setUnit] = useState("kWh");
@@ -81,11 +80,11 @@ export default function CalculatorPage() {
               <Badge variant="default">Pure Deterministic TypeScript Engine</Badge>
               <Badge variant="secondary">Zero AI Math</Badge>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Carbon Calculator & Emission Ledger
             </h1>
-            <p className="text-sm text-[#9AAFA4] mt-0.5">
-              Formula: <code className="text-[#8DE0B5]">Emissions = Activity Data × Emission Factor</code>.
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Formula: <code className="text-leaf font-semibold">Emissions = Activity Data × Emission Factor</code>.
               Illustrative placeholder factors are visually distinguished from verified
               India CEA / IPCC reference factors.
             </p>
@@ -104,7 +103,7 @@ export default function CalculatorPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Calculator className="h-4 w-4 text-[#20C982]" />
+                <Calculator className="h-4 w-4 text-leaf" />
                 Deterministic Formula Check
               </CardTitle>
               <CardDescription>
@@ -126,7 +125,7 @@ export default function CalculatorPage() {
                       else if (val === "coal") setUnit("tonnes");
                       else if (val === "transportation") setUnit("tonne-km");
                     }}
-                    className="flex h-10 w-full rounded-lg border border-[#254638] bg-[#071A14] px-3 py-2 text-sm text-[#F4F8F5]"
+                    className="flex h-10 w-full rounded-[var(--radius)] border border-input bg-background/80 px-3 py-2 text-sm text-foreground"
                   >
                     <option value="electricity">Electricity (Scope 2)</option>
                     <option value="diesel">Diesel (Scope 1)</option>
@@ -163,14 +162,14 @@ export default function CalculatorPage() {
               </form>
 
               {previewOut && (
-                <div className="mt-4 rounded-lg border border-[#20C982]/40 bg-[#0D251C] p-3 space-y-1.5">
+                <div className="mt-4 rounded-[var(--radius)] border border-primary/40 bg-secondary/60 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#9AAFA4]">Result</span>
-                    <span className="text-base font-bold text-[#20C982]">
+                    <span className="text-xs text-muted-foreground">Result</span>
+                    <span className="text-base font-bold text-leaf">
                       {previewOut.emissionsTco2e.toFixed(3)} tCO2e
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#9AAFA4] leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
                     {previewOut.methodologyDescription}
                   </p>
                 </div>
@@ -188,7 +187,7 @@ export default function CalculatorPage() {
             <CardContent className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#254638] text-[#9AAFA4]">
+                  <tr className="border-b border-border text-muted-foreground">
                     <th className="py-2 pr-3 font-medium">Source / Fuel</th>
                     <th className="py-2 pr-3 font-medium">Scope</th>
                     <th className="py-2 pr-3 font-medium">Factor</th>
@@ -196,19 +195,19 @@ export default function CalculatorPage() {
                     <th className="py-2 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#254638]/60">
+                <tbody className="divide-y divide-border/70">
                   {factors.map((f) => (
                     <tr key={f.id}>
-                      <td className="py-2.5 pr-3 font-medium text-[#F4F8F5]">
+                      <td className="py-2.5 pr-3 font-medium text-foreground">
                         {f.fuel_or_source}
                       </td>
                       <td className="py-2.5 pr-3">
                         <Badge variant="outline">{f.scope}</Badge>
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-[#8DE0B5]">
+                      <td className="py-2.5 pr-3 font-mono text-leaf font-semibold">
                         {f.factor_value} {f.factor_unit}
                       </td>
-                      <td className="py-2.5 pr-3 text-[#9AAFA4]">{f.source_name}</td>
+                      <td className="py-2.5 pr-3 text-muted-foreground">{f.source_name}</td>
                       <td className="py-2.5">
                         {f.is_illustrative ? (
                           <Badge variant="warning">
@@ -241,11 +240,11 @@ export default function CalculatorPage() {
           </CardHeader>
           <CardContent className="overflow-x-auto">
             {loading ? (
-              <p className="text-sm text-[#9AAFA4] py-4">Loading calculation ledger...</p>
+              <p className="text-sm text-muted-foreground py-4">Loading calculation ledger...</p>
             ) : (
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#254638] text-[#9AAFA4]">
+                  <tr className="border-b border-border text-muted-foreground">
                     <th className="py-2 pr-3 font-medium">Period</th>
                     <th className="py-2 pr-3 font-medium">Activity & Scope</th>
                     <th className="py-2 pr-3 font-medium">Quantity</th>
@@ -254,32 +253,32 @@ export default function CalculatorPage() {
                     <th className="py-2 font-medium">Record Origin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#254638]/60">
+                <tbody className="divide-y divide-border/70">
                   {results.slice(0, 20).map((r) => (
                     <tr key={r.id}>
-                      <td className="py-2.5 pr-3 text-[#F4F8F5] whitespace-nowrap">
+                      <td className="py-2.5 pr-3 text-foreground whitespace-nowrap">
                         {r.month_label || r.reporting_period}
                       </td>
                       <td className="py-2.5 pr-3">
-                        <div className="font-medium text-[#F4F8F5]">{r.fuel_or_source}</div>
-                        <div className="text-[11px] text-[#9AAFA4]">{r.scope}</div>
+                        <div className="font-medium text-foreground">{r.fuel_or_source}</div>
+                        <div className="text-[11px] text-muted-foreground">{r.scope}</div>
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-[#F4F8F5] whitespace-nowrap">
+                      <td className="py-2.5 pr-3 font-mono text-foreground whitespace-nowrap">
                         {r.activity_quantity.toLocaleString("en-US")} {r.activity_unit}
                       </td>
                       <td className="py-2.5 pr-3">
-                        <div className="font-mono text-[#8DE0B5]">
+                        <div className="font-mono text-leaf font-semibold">
                           {r.emission_factor_value} {r.emission_factor_unit}
                         </div>
-                        <div className="text-[11px] text-[#9AAFA4] max-w-[240px] truncate">
+                        <div className="text-[11px] text-muted-foreground max-w-[240px] truncate">
                           {r.emission_factor_source}
                         </div>
                       </td>
                       <td className="py-2.5 pr-3 whitespace-nowrap">
-                        <div className="font-bold text-[#20C982]">
+                        <div className="font-bold text-leaf">
                           {r.emissions_tco2e.toFixed(2)} tCO2e
                         </div>
-                        <div className="text-[11px] text-[#9AAFA4]">
+                        <div className="text-[11px] text-muted-foreground">
                           {r.emissions_kg_co2e.toLocaleString("en-US")} kg
                         </div>
                       </td>
@@ -294,7 +293,7 @@ export default function CalculatorPage() {
                             </Badge>
                           )}
                           {r.is_factor_illustrative && (
-                            <span className="text-[10px] text-[#E9B44C]">
+                            <span className="text-[10px] text-warning">
                               Illustrative Factor
                             </span>
                           )}

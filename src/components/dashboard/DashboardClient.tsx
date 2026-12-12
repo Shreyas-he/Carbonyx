@@ -109,12 +109,14 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                 {kpis.confirmed_documents_count === 1 ? "" : "s"}
               </Badge>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               {company.name}
             </h1>
-            <p className="text-sm text-[#9AAFA4] mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               {company.industry} · {company.location} · Primary Export:{" "}
-              <span className="text-[#F4F8F5]">{company.export_destination ?? "Domestic"}</span>
+              <span className="text-foreground font-medium">
+                {company.export_destination ?? "Domestic"}
+              </span>
             </p>
           </div>
 
@@ -135,17 +137,17 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Total Carbon Emissions
               </CardTitle>
-              <Flame className="h-4 w-4 text-[#20C982]" />
+              <Flame className="h-4 w-4 text-leaf" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-[#F4F8F5]">
+              <div className="text-2xl font-bold text-foreground">
                 {kpis.total_tco2e.toLocaleString("en-US")}{" "}
-                <span className="text-sm font-normal text-[#9AAFA4]">tCO2e</span>
+                <span className="text-sm font-normal text-muted-foreground">tCO2e</span>
               </div>
-              <p className="text-xs text-[#9AAFA4] mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 S1: {kpis.scope1_tco2e.toLocaleString("en-US")} · S2:{" "}
                 {kpis.scope2_tco2e.toLocaleString("en-US")} · S3:{" "}
                 {kpis.scope3_tco2e.toLocaleString("en-US")}
@@ -155,27 +157,27 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
 
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Scope 1 / 2 / 3 Breakdown
               </CardTitle>
-              <Factory className="h-4 w-4 text-[#8DE0B5]" />
+              <Factory className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent className="space-y-1.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#9AAFA4]">Scope 1 (Direct Fuel/Coal)</span>
-                <span className="font-semibold text-[#F4F8F5]">
+                <span className="text-muted-foreground">Scope 1 (Direct Fuel/Coal)</span>
+                <span className="font-semibold text-foreground">
                   {kpis.scope1_tco2e.toLocaleString("en-US")} t
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9AAFA4]">Scope 2 (Grid Electricity)</span>
-                <span className="font-semibold text-[#20C982]">
+                <span className="text-muted-foreground">Scope 2 (Grid Electricity)</span>
+                <span className="font-semibold text-leaf">
                   {kpis.scope2_tco2e.toLocaleString("en-US")} t
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9AAFA4]">Scope 3 (Road Freight)</span>
-                <span className="font-semibold text-[#E9B44C]">
+                <span className="text-muted-foreground">Scope 3 (Road Freight)</span>
+                <span className="font-semibold text-warning">
                   {kpis.scope3_tco2e.toLocaleString("en-US")} t
                 </span>
               </div>
@@ -184,19 +186,19 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
 
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Electricity & Production
               </CardTitle>
-              <Zap className="h-4 w-4 text-[#20C982]" />
+              <Zap className="h-4 w-4 text-leaf" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-[#F4F8F5]">
+              <div className="text-2xl font-bold text-foreground">
                 {kpis.energy_mwh.toLocaleString("en-US")}{" "}
-                <span className="text-sm font-normal text-[#9AAFA4]">MWh</span>
+                <span className="text-sm font-normal text-muted-foreground">MWh</span>
               </div>
-              <p className="text-xs text-[#9AAFA4] mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Production Volume:{" "}
-                <span className="text-[#F4F8F5] font-medium">
+                <span className="text-foreground font-medium">
                   {kpis.production_tonnes.toLocaleString("en-US")} tonnes
                 </span>
               </p>
@@ -205,17 +207,17 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
 
           <Card>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-xs font-medium uppercase tracking-wider text-[#9AAFA4]">
+              <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Emission Intensity
               </CardTitle>
-              <Gauge className="h-4 w-4 text-[#E9B44C]" />
+              <Gauge className="h-4 w-4 text-warning" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-[#F4F8F5]">
+              <div className="text-2xl font-bold text-foreground">
                 {kpis.emission_intensity}{" "}
-                <span className="text-sm font-normal text-[#9AAFA4]">tCO2e/t</span>
+                <span className="text-sm font-normal text-muted-foreground">tCO2e/t</span>
               </div>
-              <p className="text-xs text-[#9AAFA4] mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Verified: {kpis.verified_records_count} · Sample Seed: {kpis.sample_records_count}
               </p>
             </CardContent>
@@ -238,33 +240,33 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
             <CardContent className="h-[320px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={monthlyTrend} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#254638" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                   <XAxis
                     dataKey="month"
-                    stroke="#9AAFA4"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#9AAFA4"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0D251C",
-                      border: "1px solid #254638",
+                      backgroundColor: "var(--card)",
+                      border: "1px solid var(--border)",
                       borderRadius: "8px",
-                      color: "#F4F8F5",
+                      color: "var(--foreground)",
                       fontSize: "12px",
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: "12px", color: "#9AAFA4" }} />
-                  <Bar dataKey="scope1" name="Scope 1" stackId="a" fill="#20C982" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="scope2" name="Scope 2" stackId="a" fill="#8DE0B5" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="scope3" name="Scope 3" stackId="a" fill="#E9B44C" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ fontSize: "12px", color: "var(--muted-foreground)" }} />
+                  <Bar dataKey="scope1" name="Scope 1" stackId="a" fill="var(--chart-1)" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="scope2" name="Scope 2" stackId="a" fill="var(--chart-2)" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="scope3" name="Scope 3" stackId="a" fill="var(--chart-3)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -290,7 +292,7 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                     <YAxis
                       type="category"
                       dataKey="scope"
-                      stroke="#9AAFA4"
+                      stroke="var(--muted-foreground)"
                       fontSize={11}
                       width={54}
                       tickLine={false}
@@ -298,10 +300,10 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#0D251C",
-                        border: "1px solid #254638",
+                        backgroundColor: "var(--card)",
+                        border: "1px solid var(--border)",
                         borderRadius: "8px",
-                        color: "#F4F8F5",
+                        color: "var(--foreground)",
                         fontSize: "12px",
                       }}
                     />
@@ -309,7 +311,13 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                       {majorSources.map((entry, idx) => (
                         <Cell
                           key={entry.name}
-                          fill={idx === 0 ? "#20C982" : idx === 1 ? "#8DE0B5" : "#E9B44C"}
+                          fill={
+                            idx === 0
+                              ? "var(--chart-1)"
+                              : idx === 1
+                              ? "var(--chart-2)"
+                              : "var(--chart-3)"
+                          }
                         />
                       ))}
                     </Bar>
@@ -321,11 +329,11 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                 {majorSources.map((src) => (
                   <div
                     key={`${src.name}-${src.scope}`}
-                    className="rounded-lg border border-[#254638] bg-[#0D251C] p-2.5 text-xs"
+                    className="rounded-[var(--radius)] border border-border bg-secondary/50 p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-[#F4F8F5] truncate">{src.name}</span>
-                      <span className="font-semibold text-[#20C982] shrink-0">
+                      <span className="font-medium text-foreground truncate">{src.name}</span>
+                      <span className="font-semibold text-leaf shrink-0">
                         {src.tco2e.toLocaleString("en-US")} t ({src.share}%)
                       </span>
                     </div>
@@ -349,27 +357,27 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
 
         {/* Bottom Row: AI Insights + Regulatory Readiness */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="border-[#20C982]/30 bg-gradient-to-br from-[#102D22] to-[#0D251C]">
+          <Card className="border-primary/25 bg-gradient-to-br from-card to-secondary/60">
             <CardHeader className="flex flex-row items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#20C982]" />
+                <Sparkles className="h-4 w-4 text-leaf" />
                 <CardTitle>AI-Generated Insights</CardTitle>
               </div>
               <Link
                 href="/assistant"
-                className="text-xs text-[#8DE0B5] hover:text-[#20C982] inline-flex items-center gap-1"
+                className="text-xs text-foreground hover:text-leaf inline-flex items-center gap-1"
               >
                 Open Gemini Assistant
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs font-medium text-[#8DE0B5]">{insights.headline}</p>
-              <ul className="space-y-2 text-sm text-[#F4F8F5]">
+              <p className="text-xs font-semibold text-leaf">{insights.headline}</p>
+              <ul className="space-y-2 text-sm text-foreground">
                 {insights.bullets.map((b) => (
                   <li key={b} className="flex items-start gap-2.5">
-                    <Bot className="h-4 w-4 text-[#20C982] shrink-0 mt-0.5" />
-                    <span className="text-xs leading-relaxed text-[#F4F8F5]/90">{b}</span>
+                    <Bot className="h-4 w-4 text-leaf shrink-0 mt-0.5" />
+                    <span className="text-xs leading-relaxed text-foreground/90">{b}</span>
                   </li>
                 ))}
               </ul>
@@ -387,10 +395,10 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
               {complianceMappings.map((m) => (
                 <div
                   key={m.id}
-                  className="rounded-lg border border-[#254638] bg-[#0D251C] p-3 flex flex-col gap-1.5"
+                  className="rounded-[var(--radius)] border border-border bg-secondary/50 p-3 flex flex-col gap-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-[#F4F8F5]">{m.framework}</span>
+                    <span className="text-sm font-semibold text-foreground">{m.framework}</span>
                     <div className="flex items-center gap-2">
                       <Badge
                         variant={
@@ -402,9 +410,9 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
                       <Badge variant="warning">{m.readiness_status.replace("_", " ")}</Badge>
                     </div>
                   </div>
-                  <p className="text-xs text-[#9AAFA4]">{m.notes}</p>
+                  <p className="text-xs text-muted-foreground">{m.notes}</p>
                   {m.missing_fields.length > 0 && (
-                    <div className="flex items-start gap-1.5 text-[11px] text-[#E9B44C] pt-1">
+                    <div className="flex items-start gap-1.5 text-[11px] text-warning pt-1">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                       <span>Missing: {m.missing_fields.slice(0, 2).join(" · ")}</span>
                     </div>

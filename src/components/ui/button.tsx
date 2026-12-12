@@ -3,15 +3,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C982]/70 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-[#20C982] text-[#071A14] hover:bg-[#1bb574] font-semibold",
-        secondary: "bg-[#0D251C] text-[#F4F8F5] border border-[#254638] hover:bg-[#15382b]",
-        outline: "border border-[#254638] bg-transparent text-[#F4F8F5] hover:bg-[#102D22] hover:border-[#20C982]/50",
-        ghost: "text-[#9AAFA4] hover:text-[#F4F8F5] hover:bg-[#102D22]",
-        destructive: "bg-[#E36D6D]/20 text-[#E36D6D] border border-[#E36D6D]/40 hover:bg-[#E36D6D]/30",
+        default: "bg-primary text-primary-foreground hover:opacity-90 font-semibold",
+        secondary: "bg-secondary text-secondary-foreground border border-border hover:bg-accent",
+        outline: "border border-border bg-card/60 text-foreground hover:bg-accent hover:border-ring/50",
+        ghost: "text-muted-foreground hover:text-foreground hover:bg-accent",
+        destructive: "bg-destructive/15 text-destructive border border-destructive/40 hover:bg-destructive/25",
       },
       size: {
         sm: "h-8 px-3 text-xs",

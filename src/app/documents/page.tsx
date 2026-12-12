@@ -152,10 +152,10 @@ export default function DocumentsPage() {
               <Badge variant="default">Multimodal AI Extraction</Badge>
               <Badge variant="secondary">Human-in-the-Loop Verification</Badge>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F4F8F5]">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Document Intelligence
             </h1>
-            <p className="text-sm text-[#9AAFA4] mt-0.5">
+            <p className="text-sm text-muted-foreground mt-0.5">
               Upload utility bills, fuel invoices, coal logs, or freight bills (PDF/Image).
               Gemini extracts structured fields; you verify before deterministic carbon
               calculation runs.
@@ -173,21 +173,21 @@ export default function DocumentsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#254638] hover:border-[#20C982]/60 bg-[#071A14]/70 p-8 text-center cursor-pointer transition-colors">
+              <label className="flex flex-col items-center justify-center rounded-[var(--radius)] border-2 border-dashed border-border hover:border-ring/60 bg-background/60 p-8 text-center cursor-pointer transition-colors">
                 {extracting ? (
                   <div className="flex flex-col items-center gap-2">
-                    <Loader2 className="h-8 w-8 text-[#20C982] animate-spin" />
-                    <p className="text-sm font-medium text-[#F4F8F5]">
+                    <Loader2 className="h-8 w-8 text-leaf animate-spin" />
+                    <p className="text-sm font-medium text-foreground">
                       Processing document & running Gemini multimodal extraction...
                     </p>
                   </div>
                 ) : (
                   <>
-                    <Upload className="h-8 w-8 text-[#20C982] mb-2" />
-                    <p className="text-sm font-medium text-[#F4F8F5]">
+                    <Upload className="h-8 w-8 text-leaf mb-2" />
+                    <p className="text-sm font-medium text-foreground">
                       Click to choose a file or drop an electricity bill / fuel invoice
                     </p>
-                    <p className="text-xs text-[#9AAFA4] mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Electricity bills, diesel/petrol invoices, coal logs, production &
                       transport records
                     </p>
@@ -203,7 +203,7 @@ export default function DocumentsPage() {
               </label>
 
               {error && (
-                <div className="rounded-lg border border-[#E36D6D]/50 bg-[#E36D6D]/10 p-3.5 flex items-start gap-2.5 text-sm text-[#E36D6D]">
+                <div className="rounded-[var(--radius)] border border-destructive/50 bg-destructive/10 p-3.5 flex items-start gap-2.5 text-sm text-destructive">
                   <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -211,7 +211,7 @@ export default function DocumentsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0D251C] min-w-0">
+          <Card className="bg-secondary/60 min-w-0">
             <CardHeader>
               <CardTitle className="text-sm">Seeded Demo Documents</CardTitle>
               <CardDescription>
@@ -230,12 +230,12 @@ export default function DocumentsPage() {
                   )
                 }
               >
-                <FileSpreadsheet className="h-4 w-4 text-[#20C982] shrink-0 mt-0.5" />
+                <FileSpreadsheet className="h-4 w-4 text-leaf shrink-0 mt-0.5" />
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="text-xs font-semibold text-[#F4F8F5] leading-snug">
+                  <div className="text-xs font-semibold text-foreground leading-snug">
                     Load Sample Electricity Bill (Feb 2026)
                   </div>
-                  <div className="text-[11px] text-[#9AAFA4] leading-snug">
+                  <div className="text-[11px] text-muted-foreground leading-snug">
                     GESCOM HT-2A · 485,000 kWh · Illustrative PDF
                   </div>
                 </div>
@@ -252,12 +252,12 @@ export default function DocumentsPage() {
                   )
                 }
               >
-                <FileText className="h-4 w-4 text-[#E9B44C] shrink-0 mt-0.5" />
+                <FileText className="h-4 w-4 text-warning shrink-0 mt-0.5" />
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="text-xs font-semibold text-[#F4F8F5] leading-snug">
+                  <div className="text-xs font-semibold text-foreground leading-snug">
                     Load Backup Diesel Invoice (Feb 2026)
                   </div>
-                  <div className="text-[11px] text-[#9AAFA4] leading-snug">
+                  <div className="text-[11px] text-muted-foreground leading-snug">
                     IndianOil HSD · 14,500 litres · Backup PDF
                   </div>
                 </div>
@@ -268,13 +268,13 @@ export default function DocumentsPage() {
 
         {/* Extraction Review & Verification Form */}
         {extractMeta && formState && (
-          <Card className="border-[#20C982]/40">
+          <Card className="border-primary/40">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>2. Verify & Edit Extracted Fields</CardTitle>
                   <CardDescription>
-                    File: <span className="text-[#F4F8F5]">{extractMeta.fileName}</span> ·
+                    File: <span className="text-foreground">{extractMeta.fileName}</span> ·
                     Private bucket: {extractMeta.storageBucket}
                   </CardDescription>
                 </div>
@@ -292,15 +292,15 @@ export default function DocumentsPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               {extractMeta.warning && (
-                <div className="rounded-lg border border-[#E9B44C]/50 bg-[#E9B44C]/10 p-3 text-xs text-[#E9B44C] flex items-start gap-2">
+                <div className="rounded-[var(--radius)] border border-warning/50 bg-warning/10 p-3 text-xs text-warning flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                   <span>{extractMeta.warning}</span>
                 </div>
               )}
 
               {formState.missing_or_uncertain_fields.length > 0 && (
-                <div className="rounded-lg border border-[#E9B44C]/40 bg-[#0D251C] p-3">
-                  <p className="text-xs font-semibold text-[#E9B44C] mb-1.5 flex items-center gap-1.5">
+                <div className="rounded-[var(--radius)] border border-warning/40 bg-secondary/50 p-3">
+                  <p className="text-xs font-semibold text-warning mb-1.5 flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
                     Flagged Missing or Uncertain Fields (Please Review)
                   </p>
@@ -326,7 +326,7 @@ export default function DocumentsPage() {
                         document_type: e.target.value as DocumentActivityType,
                       })
                     }
-                    className="flex h-10 w-full rounded-lg border border-[#254638] bg-[#071A14] px-3 py-2 text-sm text-[#F4F8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20C982]/60"
+                    className="flex h-10 w-full rounded-[var(--radius)] border border-input bg-background/80 px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                   >
                     {DOC_TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
@@ -454,8 +454,8 @@ export default function DocumentsPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#254638]">
-                <p className="text-xs text-[#9AAFA4]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-border">
+                <p className="text-xs text-muted-foreground">
                   AI extraction is unverified until you confirm. Confirming persists the
                   record and triggers the deterministic TypeScript carbon engine.
                 </p>
@@ -473,10 +473,10 @@ export default function DocumentsPage() {
 
         {/* Deterministic Calculation Output Confirmation */}
         {savedResult && (
-          <Card className="border-[#20C982] bg-[#102D22]">
+          <Card className="border-primary bg-card">
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[#20C982]">
+                <div className="flex items-center gap-2 text-leaf">
                   <CheckCircle2 className="h-5 w-5" />
                   <CardTitle>
                     Record Confirmed & Deterministic Calculation Completed
@@ -491,30 +491,30 @@ export default function DocumentsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="rounded-lg bg-[#0D251C] border border-[#254638] p-3">
-                  <p className="text-[11px] text-[#9AAFA4] uppercase">Calculated Result</p>
-                  <p className="text-xl font-bold text-[#20C982] mt-1">
+                <div className="rounded-[var(--radius)] bg-secondary/50 border border-border p-3">
+                  <p className="text-[11px] text-muted-foreground uppercase">Calculated Result</p>
+                  <p className="text-xl font-bold text-leaf mt-1">
                     {savedResult.emissions_tco2e.toFixed(2)} tCO2e
                   </p>
-                  <p className="text-xs text-[#9AAFA4]">
+                  <p className="text-xs text-muted-foreground">
                     ({savedResult.emissions_kg_co2e.toLocaleString("en-US")} kg CO2e)
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-[#0D251C] border border-[#254638] p-3">
-                  <p className="text-[11px] text-[#9AAFA4] uppercase">Activity Input</p>
-                  <p className="text-base font-semibold text-[#F4F8F5] mt-1">
+                <div className="rounded-[var(--radius)] bg-secondary/50 border border-border p-3">
+                  <p className="text-[11px] text-muted-foreground uppercase">Activity Input</p>
+                  <p className="text-base font-semibold text-foreground mt-1">
                     {savedResult.activity_quantity.toLocaleString("en-US")}{" "}
                     {savedResult.activity_unit}
                   </p>
-                  <p className="text-xs text-[#9AAFA4]">{savedResult.scope}</p>
+                  <p className="text-xs text-muted-foreground">{savedResult.scope}</p>
                 </div>
 
-                <div className="rounded-lg bg-[#0D251C] border border-[#254638] p-3 md:col-span-2">
-                  <p className="text-[11px] text-[#9AAFA4] uppercase">
+                <div className="rounded-[var(--radius)] bg-secondary/50 border border-border p-3 md:col-span-2">
+                  <p className="text-[11px] text-muted-foreground uppercase">
                     Methodology & Factor Source
                   </p>
-                  <p className="text-xs text-[#F4F8F5] mt-1 leading-relaxed">
+                  <p className="text-xs text-foreground mt-1 leading-relaxed">
                     {savedResult.methodology_description}
                   </p>
                 </div>
