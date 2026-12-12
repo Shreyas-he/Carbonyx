@@ -15,6 +15,7 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { AnimatedButton } from "@/components/ui/animated-gradient-button";
 import { Badge } from "@/components/ui/badge";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Textarea } from "@/components/ui/input";
@@ -173,7 +174,8 @@ export default function DocumentsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <label className="flex flex-col items-center justify-center rounded-[var(--radius)] border-2 border-dashed border-border hover:border-ring/60 bg-background/60 p-8 text-center cursor-pointer transition-colors">
+              <label className="relative overflow-hidden flex flex-col items-center justify-center rounded-[var(--radius)] border-2 border-dashed border-border hover:border-ring/60 bg-background/60 p-8 text-center cursor-pointer transition-colors">
+                <BorderBeam size={170} duration={7} strength={0.85} />
                 {extracting ? (
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="h-8 w-8 text-leaf animate-spin" />

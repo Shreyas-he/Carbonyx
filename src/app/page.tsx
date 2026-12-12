@@ -99,7 +99,7 @@ export default function LandingPage() {
 
         {/* Workflow Pipeline Strip */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card>
+          <Card beamDelay={0}>
             <CardHeader className="pb-2">
               <FileSpreadsheet className="h-5 w-5 text-leaf mb-2" />
               <CardTitle className="text-sm">1. Gemini Extraction</CardTitle>
@@ -110,7 +110,7 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={2}>
             <CardHeader className="pb-2">
               <Calculator className="h-5 w-5 text-leaf mb-2" />
               <CardTitle className="text-sm">2. Deterministic Math</CardTitle>
@@ -121,7 +121,7 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={4}>
             <CardHeader className="pb-2">
               <Bot className="h-5 w-5 text-leaf mb-2" />
               <CardTitle className="text-sm">3. Grounded Gap Analysis</CardTitle>
@@ -132,7 +132,7 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={6}>
             <CardHeader className="pb-2">
               <FileText className="h-5 w-5 text-leaf mb-2" />
               <CardTitle className="text-sm">4. Draft PDF Report</CardTitle>
@@ -146,7 +146,7 @@ export default function LandingPage() {
 
         {/* Frameworks */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Card className="bg-secondary/60">
+          <Card className="bg-secondary/60" beamDelay={1}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <Globe2 className="h-5 w-5 text-leaf" />
@@ -160,7 +160,7 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-secondary/60">
+          <Card className="bg-secondary/60" beamDelay={3.5}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <ShieldCheck className="h-5 w-5 text-leaf" />
@@ -174,7 +174,7 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-secondary/60">
+          <Card className="bg-secondary/60" beamDelay={6}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <Leaf className="h-5 w-5 text-leaf" />

@@ -135,7 +135,7 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
 
         {/* KPI Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card>
+          <Card beamDelay={0}>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Total Carbon Emissions
@@ -155,7 +155,7 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={2}>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Scope 1 / 2 / 3 Breakdown
@@ -184,7 +184,7 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={4}>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Electricity & Production
@@ -205,7 +205,7 @@ export function DashboardClient({ initialSummary }: { initialSummary: DashboardS
             </CardContent>
           </Card>
 
-          <Card>
+          <Card beamDelay={6}>
             <CardHeader className="pb-2 flex flex-row items-center justify-between space-y-0">
               <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Emission Intensity

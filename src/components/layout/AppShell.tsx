@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 interface NavItem {
@@ -83,8 +84,9 @@ export function AppShell({
 
         <div className="p-4 flex-1 overflow-y-auto space-y-6">
           {/* Active Company Card */}
-          <div className="rounded-[var(--radius)] border border-border bg-secondary/70 p-3">
-            <div className="flex items-center justify-between gap-2 mb-1">
+          <div className="relative overflow-hidden rounded-[var(--radius)] border border-border bg-secondary/70 p-3">
+            <BorderBeam size={110} duration={9} delay={1.5} strength={0.75} />
+            <div className="relative z-10 flex items-center justify-between gap-2 mb-1">
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                 Active Entity
               </span>
@@ -92,8 +94,8 @@ export function AppShell({
                 Sample Seed
               </Badge>
             </div>
-            <p className="text-xs font-semibold text-foreground truncate">{companyName}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
+            <p className="relative z-10 text-xs font-semibold text-foreground truncate">{companyName}</p>
+            <p className="relative z-10 text-[11px] text-muted-foreground mt-0.5">
               Karnataka · Exports → Germany · {reportingPeriod}
             </p>
           </div>
