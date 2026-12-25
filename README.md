@@ -1,42 +1,124 @@
-# Carbonyx
+# CARBONYX
 
-**Environmental Intelligence, Powered by AI** — Carbon accounting, multimodal document intelligence, deterministic GHG calculation, and regulatory reporting preparation (`EU CBAM`, `SEBI BRSR`, `India CCTS`) for Indian manufacturers and exporters.
+**AI-assisted carbon accounting for manufacturers and exporters.**
 
-> **Compliance Notice:** Carbonyx is a reporting-assistance platform for pre-audit preparation. It does not provide official government certification or guarantee regulatory compliance.
+CARBONYX turns environmental documents into reviewable activity records, calculates greenhouse gas emissions using a deterministic TypeScript engine, and brings results together in dashboards and draft reports. Built during the MLH x Google Gemini hackathon.
 
-## Core Workflow
+[Original team repository](https://github.com/drax4git/Carbonyx) · [Local setup](#local-setup) · [Architecture](#architecture)
 
-1. **Document Intelligence (`/documents`)**: Upload utility bills, fuel invoices, coal logs, or freight records (PDF/Image). Gemini extracts structured fields into an editable human-in-the-loop verification form (with Demo Mode fallback when an API key is unavailable).
-2. **Deterministic Carbon Engine (`/calculator`)**: Pure TypeScript calculation (`Emissions = Activity Data × Emission Factor`) persists activity data, factor sources, and methodology without AI arithmetic.
-3. **Dashboard (`/dashboard`)**: Real-time KPIs, Scope 1/2/3 monthly trend charts, major emission sources, and regulatory readiness snapshot.
-4. **Gemini AI Assistant (`/assistant`)**: Grounded conversational analysis over stored database calculations and curated regulatory references.
-5. **Draft PDF Reports (`/reports`)**: In-app summary & live PDF preview plus downloadable PDF export via `pdf-lib`.
+> **Scope:** CARBONYX supports reporting preparation. It does not provide official certification or guarantee compliance with EU CBAM, SEBI BRSR or India CCTS requirements.
 
-## Tech Stack
+## Features
 
-- **Frontend**: Next.js (App Router), TypeScript, Tailwind CSS, Recharts, Framer Motion, `@paper-design/shaders`
-- **Backend & Auth**: Next.js Route Handlers, Zod validation, Supabase PostgreSQL, Supabase Auth, Private Supabase Storage (`company-documents`) with company-scoped Row Level Security
-- **AI**: Google Gemini API (`@google/genai`) with structured JSON outputs
+- **Document intelligence** — Upload PDF or image bills and invoices. Gemini extracts structured fields for human review and correction.
+- **Carbon calculator** — Convert activity quantities and apply emission factors in TypeScript, retaining methodology and factor references.
+- **Emissions dashboard** — Explore Scope 1, 2 and 3 trends, key metrics and major sources.
+- **AI assistant** — Ask questions grounded in stored calculations and curated regulatory references.
+- **Draft reports** — Preview and export PDF summaries for review.
+- **Data management** — Supabase provides authentication, PostgreSQL storage and company-scoped access policies.
 
-## Local Setup
+## Architecture
 
-1. Copy `.env.example` to `.env.local` and set:
-   - `GEMINI_API_KEY` (server-side only)
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (server-side only)
-2. Run `supabase/migrations/001_initial_schema.sql` and `supabase/seed.sql` in your Supabase SQL Editor.
-3. Install dependencies and start the server:
+```mermaid
+flowchart TD
+  U[User] --> UI[Next.js interface]
+  UI --> API[Next.js route handlers]
+  API --> AI[Gemini document extraction]
+  AI --> R[Human review]
+  R --> C[TypeScript carbon engine]
+  C --> DB[Supabase PostgreSQL]
+  API --> S[Supabase Storage]
+  DB --> D[Dashboard and draft reports]
+  DB --> A[AI assistant]
+```
+
+The calculation engine uses activity data and emission factors. AI assists with extraction and analysis, while the engine performs the arithmetic.
+
+## Technology
+
+| Layer | Tools |
+| --- | --- |
+| Interface | Next.js App Router, React, TypeScript, Tailwind CSS |
+| Visualization | Recharts, Framer Motion |
+| Server | Next.js route handlers, Zod |
+| Data and authentication | Supabase PostgreSQL, Auth, Storage, row-level security |
+| AI | Google Gemini API |
+| Reports and tests | pdf-lib, Vitest |
+
+## Local setup
+
+### Prerequisites
+
+- Node.js 20 or newer and npm
+- A Supabase project for persistent data and authentication
+- A Gemini API key for live AI extraction
+
+### 1. Install dependencies
 
 ```bash
-npm install
+git clone https://github.com/Shreyas-he/Carbonyx.git
+cd Carbonyx
+npm ci
+cp .env.example .env.local
+```
+
+### 2. Configure environment variables
+
+Set the following values in `.env.local`.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only administrative key |
+| `GEMINI_API_KEY` | Server-only Gemini API key |
+| `NEXT_PUBLIC_DEMO_COMPANY_ID` | Optional seeded demo company ID |
+
+Keep server-only keys out of client code and version control. The application includes demo data and fallback behavior for unconfigured services.
+
+### 3. Initialize the database
+
+Run `supabase/migrations/001_initial_schema.sql` followed by `supabase/seed.sql` in the Supabase SQL Editor. Review the SQL before running it against an existing project.
+
+### 4. Start the app
+
+```bash
 npm run dev
 ```
 
-## Verification
+Open [http://localhost:3000](http://localhost:3000).
+
+## Try the workflow
+
+1. Open **Documents** and upload a sample PDF from `public/samples/`.
+2. Review the extracted fields and confirm the activity data.
+3. Open **Calculator** to review emission calculations and factor details.
+4. Explore **Dashboard**, ask a question in **Assistant**, and export a draft from **Reports**.
+
+## Quality checks
 
 ```bash
 npm run lint
-npm run build
 npm test
+npm run build
 ```
+
+## Project structure
+
+```text
+src/app/             Pages and API routes
+src/components/      Interface and layout components
+src/lib/carbon/     Deterministic calculation engine and tests
+src/lib/gemini/     Gemini integration
+src/lib/data/       Data access and sample data
+src/lib/pdf/        PDF report generation
+src/lib/supabase/   Supabase clients
+supabase/           Database migration and seed SQL
+public/samples/     Sample documents
+```
+
+## Attribution
+
+This repository is a fork of the [original CARBONYX team project](https://github.com/drax4git/Carbonyx), created for the MLH x Google Gemini hackathon. The upstream commit history is preserved. This fork is maintained by [Shreyas H E](https://github.com/Shreyas-he).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance and [SECURITY.md](SECURITY.md) for security reporting.
